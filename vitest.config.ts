@@ -14,6 +14,8 @@ export default defineConfig({
       "src/component/Admin/Settings/UserSession/EmailDomainFilterSetting.test.tsx",
       "src/component/Admin/Common/SharesInput.test.tsx",
       "src/component/Admin/Group/EditGroup/DefaultPinnedSection.test.tsx",
+      "src/component/Admin/Group/EditGroup/MultipleNodeSelectionInput.test.tsx",
+      "src/component/Admin/Group/EditGroup/MultipleNodeSelectionInput.integration.test.tsx",
       "src/component/Admin/User/UserDialog/UserForm.test.tsx",
       "src/component/Admin/Settings/SiteInformation/AppLinksSetting.test.tsx",
     ],

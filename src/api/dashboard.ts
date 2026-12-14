@@ -62,6 +62,7 @@ export interface GroupSetting {
   trash_retention?: number;
   redirected_source?: boolean;
   default_pinned?: number[];
+  allowed_nodes?: number[];
 }
 
 export interface AdminListGroupResponse {

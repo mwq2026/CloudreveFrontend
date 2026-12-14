@@ -323,7 +323,7 @@ const FileManagementSection = () => {
                 <NoMarginHelperText>{t("group.advanceDeleteDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
-            <SettingForm title={t("group.allowedNodes")} lgWidth={5} pro>
+            <SettingForm title={t("group.allowedNodes")} lgWidth={5}>
               <FormControl fullWidth>
                 <MultipleNodeSelectionInput />
                 <NoMarginHelperText>{t("group.allowedNodesDes")}</NoMarginHelperText>
