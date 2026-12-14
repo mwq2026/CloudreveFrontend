@@ -9,6 +9,7 @@ export default defineConfig({
       "src/component/Viewers/ModelViewer/**/*.test.{ts,tsx}",
       "src/component/Frame/AnnouncementDialog.test.tsx",
       "src/component/Admin/Settings/UserSession/SubAddressEmailSetting.test.tsx",
+      "src/component/Admin/Settings/UserSession/EmailDomainFilterSetting.test.tsx",
     ],
     testTimeout: 10000,
   },

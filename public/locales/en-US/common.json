@@ -42,6 +42,7 @@
     "404": "Resource not found.",
     "409": "Conflict. ({{message}})",
     "40001": "Invalid input parameters ({{message}}).",
+    "40031": "This email domain is not allowed for registration. Please use another email address.",
     "40002": "Upload failed.",
     "40003": "Failed to create folder.",
     "40004": "Object with the same name already exist.",

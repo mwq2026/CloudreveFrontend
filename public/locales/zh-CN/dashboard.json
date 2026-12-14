@@ -1602,6 +1602,7 @@
     "filterEmailProviderDes": "只允许使用特定的邮箱注册站点，第三方 SSO 登录不受此限制。",
     "filterEmailProviderRule": "邮箱域过滤规则",
     "filterEmailProviderRuleDes": "多个域请使用半角逗号 , 隔开。",
+    "filterEmailProviderExactMatch": "仅精确匹配列出的域名；子域名需单独列出，不支持通配符。白名单留空将阻止所有邮箱注册。",
     "qqConnect": "QQ 互联",
     "qqConnectHint": "在 <0>QQ 互联开放平台</0> 创建应用时，回调地址请填写：{{url}}。",
     "enableQQConnect": "开启 QQ 互联",

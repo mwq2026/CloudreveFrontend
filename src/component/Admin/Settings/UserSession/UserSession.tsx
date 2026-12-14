@@ -1,11 +1,10 @@
-import { Box, FormControl, FormControlLabel, Link, ListItemText, Stack, Switch, Typography } from "@mui/material";
+import { Box, FormControl, FormControlLabel, Link, Stack, Switch, Typography } from "@mui/material";
 import { useContext, useMemo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
 import { isTrueVal } from "../../../../session/utils.ts";
 import SizeInput from "../../../Common/SizeInput.tsx";
-import { DenseFilledTextField, DenseSelect } from "../../../Common/StyledComponents.tsx";
-import { SquareMenuItem } from "../../../FileManager/ContextMenu/ContextMenu.tsx";
+import { DenseFilledTextField } from "../../../Common/StyledComponents.tsx";
 import SettingForm, { ProChip } from "../../../Pages/Setting/SettingForm.tsx";
 import GroupSelectionInput from "../../Common/GroupSelectionInput.tsx";
 import SharesInput from "../../Common/SharesInput.tsx";
@@ -13,6 +12,7 @@ import { NoMarginHelperText, SettingSection, SettingSectionContent } from "../Se
 import { SettingContext } from "../SettingWrapper.tsx";
 import SSOSettings from "./SSOSettings.tsx";
 import SubAddressEmailSetting from "./SubAddressEmailSetting.tsx";
+import EmailDomainFilterSetting from "./EmailDomainFilterSetting.tsx";
 
 const UserSession = () => {
   const { t } = useTranslation("dashboard");
@@ -139,26 +139,7 @@ const UserSession = () => {
                 </NoMarginHelperText>
               </FormControl>
             </SettingForm>
-            <SettingForm title={t("vas.filterEmailProvider")} lgWidth={5} pro>
-              <FormControl>
-                <DenseSelect value={0}>
-                  {["filterEmailProviderDisabled", "filterEmailProviderWhitelist", "filterEmailProviderBlacklist"].map(
-                    (v, i) => (
-                      <SquareMenuItem value={i.toString()}>
-                        <ListItemText
-                          slotProps={{
-                            primary: { variant: "body2" },
-                          }}
-                        >
-                          {t(`vas.${v}`)}
-                        </ListItemText>
-                      </SquareMenuItem>
-                    ),
-                  )}
-                </DenseSelect>
-                <NoMarginHelperText>{t("vas.filterEmailProviderDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
+            <EmailDomainFilterSetting />
             <SubAddressEmailSetting />
           </SettingSectionContent>
         </SettingSection>

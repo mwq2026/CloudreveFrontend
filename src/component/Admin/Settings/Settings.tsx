@@ -185,6 +185,8 @@ const Settings = () => {
                   settings={[
                     "register_enabled",
                     "disable_sub_address_email",
+                    "email_domain_filter_mode",
+                    "email_domain_filter_rules",
                     "email_active",
                     "default_group",
                     "authn_enabled",
