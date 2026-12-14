@@ -8,6 +8,8 @@ export default defineConfig({
       "src/component/Viewers/MarkdownEditor/**/*.test.{ts,tsx}",
       "src/component/Viewers/ModelViewer/**/*.test.{ts,tsx}",
       "src/component/Frame/AnnouncementDialog.test.tsx",
+      "src/component/FileManager/Sidebar/CustomProps/UserPropsContent.test.tsx",
+      "src/component/FileManager/Sidebar/CustomProps/UserPropsContent.integration.test.tsx",
       "src/component/Admin/Settings/UserSession/SubAddressEmailSetting.test.tsx",
       "src/component/Admin/Settings/UserSession/EmailDomainFilterSetting.test.tsx",
       "src/component/Admin/Common/SharesInput.test.tsx",

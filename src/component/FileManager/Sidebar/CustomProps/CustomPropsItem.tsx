@@ -95,6 +95,10 @@ export const getPropsContent = (
           fullSize={fullSize}
         />
       );
+    case CustomPropsType.user:
+      return (
+        <UserPropsContent prop={prop} onChange={onChange} loading={loading} readOnly={readOnly} fullSize={fullSize} />
+      );
     case CustomPropsType.link:
       return (
         <LinkPropsContent prop={prop} onChange={onChange} loading={loading} readOnly={readOnly} fullSize={fullSize} />
@@ -105,7 +109,9 @@ export const getPropsContent = (
 };
 
 export const isCustomPropStrongMatch = (prop: CustomProps) => {
-  return prop.type === CustomPropsType.rating || prop.type === CustomPropsType.number;
+  return (
+    prop.type === CustomPropsType.rating || prop.type === CustomPropsType.number || prop.type === CustomPropsType.user
+  );
 };
 
 const CustomPropsCard = ({ prop, loading, onPropPatch, onPropDelete, readOnly }: CustomPropsCardProps) => {

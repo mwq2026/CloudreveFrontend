@@ -35,15 +35,12 @@ const CustomProps = ({ file, setTarget, targetDisplayOptions }: CustomPropsProps
     }
     return Object.keys(file.metadata)
       .filter((key) => key.startsWith(customPropsMetadataPrefix))
-      .map((key) => {
+      .flatMap((key) => {
         const propId = key.slice(customPropsMetadataPrefix.length);
-        return {
-          id: propId,
-          props: custom_props?.find((prop) => prop.id === propId),
-          value: file.metadata?.[key] ?? "",
-        } as CustomPropsItem;
+        const props = custom_props?.find((prop) => prop.id === propId);
+        return props ? [{ id: propId, props, value: file.metadata?.[key] ?? "" }] : [];
       });
-  }, [file.metadata]);
+  }, [file.metadata, custom_props]);
 
   const existingPropIds = useMemo(() => {
     return existingProps?.map((prop) => prop.id) ?? [];
