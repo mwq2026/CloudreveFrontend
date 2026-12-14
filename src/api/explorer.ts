@@ -32,6 +32,7 @@ export interface FileResponse {
   shared?: boolean;
   capability?: string;
   owned?: boolean;
+  can_manage?: boolean;
   folder_summary?: FolderSummary;
   extended_info?: ExtendedInfo;
   primary_entity?: string;

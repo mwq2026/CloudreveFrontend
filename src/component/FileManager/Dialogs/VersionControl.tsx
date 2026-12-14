@@ -181,12 +181,12 @@ const VersionControl = () => {
         <SquareMenuItem onClick={downloadEntity} dense>
           <ListItemText>{t("application:fileManager.download")}</ListItemText>
         </SquareMenuItem>
-        {target?.owned && actionTarget?.id !== fileExtended?.primary_entity && (
+        {(target?.owned || target?.can_manage) && actionTarget?.id !== fileExtended?.primary_entity && (
           <SquareMenuItem onClick={setAsCurrent} dense>
             <ListItemText>{t("application:fileManager.setAsCurrent")}</ListItemText>
           </SquareMenuItem>
         )}
-        {target?.owned && actionTarget?.id !== fileExtended?.primary_entity && (
+        {(target?.owned || target?.can_manage) && actionTarget?.id !== fileExtended?.primary_entity && (
           <SquareMenuItem onClick={deleteTargetVersion} dense>
             <ListItemText>{t("application:fileManager.delete")}</ListItemText>
           </SquareMenuItem>

@@ -117,7 +117,8 @@ export const getActionOpt = (
     }
 
     const parentCap = new Boolset(parent.capability);
-    display.showCreateFolder = parentCap.enabled(NavigatorCapability.create_file) && parent.owned;
+    display.showCreateFolder =
+      parentCap.enabled(NavigatorCapability.create_file) && (parent.owned || parent.can_manage);
     display.showCreateFile = display.showCreateFolder && fmIndex == FileManagerIndex.main;
     display.showUpload = display.showCreateFile;
     if (display.showCreateFile) {
@@ -140,7 +141,7 @@ export const getActionOpt = (
   const parentUrl = new CrUri(targets?.[0]?.path ?? defaultPath);
   targets.forEach((target) => {
     let readable = true;
-    let updatable = target.owned && parentUrl.fs() != Filesystem.share;
+    let updatable = (target.owned || target.can_manage) && parentUrl.fs() != Filesystem.share;
 
     if (display.allReadable && !readable) {
       display.allReadable = false;
@@ -173,7 +174,7 @@ export const getActionOpt = (
       display.hasFolder = true;
     }
 
-    if (target.owned) {
+    if (target.owned || target.can_manage) {
       display.hasOwned = true;
     }
 
