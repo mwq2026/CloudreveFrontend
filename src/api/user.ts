@@ -36,6 +36,7 @@ export interface Group {
 export interface PinedFile {
   uri: string;
   name?: string;
+  read_only?: boolean;
 }
 
 export interface PrepareLoginResponse {

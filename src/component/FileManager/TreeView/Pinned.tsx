@@ -10,6 +10,7 @@ interface PinnedItem {
   name?: string;
   crUri: CrUri;
   useElements?: boolean;
+  readOnly?: boolean;
 }
 
 export const usePinned = () => {
@@ -24,6 +25,7 @@ export const usePinned = () => {
           name: p.name,
           crUri: new CrUri(p.uri),
           useElements: p.uri == path_root,
+          readOnly: p.read_only,
         };
       });
     } catch (e) {}
@@ -53,6 +55,7 @@ const Pinned = memo(() => {
           elements={p.useElements ? elements : undefined}
           key={"Pined" + p.uri}
           pinned
+          readOnly={p.readOnly}
         />
       ))}
     </>

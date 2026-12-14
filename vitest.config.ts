@@ -11,6 +11,7 @@ export default defineConfig({
       "src/component/Admin/Settings/UserSession/SubAddressEmailSetting.test.tsx",
       "src/component/Admin/Settings/UserSession/EmailDomainFilterSetting.test.tsx",
       "src/component/Admin/Common/SharesInput.test.tsx",
+      "src/component/Admin/Group/EditGroup/DefaultPinnedSection.test.tsx",
     ],
     testTimeout: 10000,
   },

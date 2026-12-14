@@ -17,6 +17,7 @@ export interface TreeFilesProps {
   flatten?: boolean;
   labelOverwrite?: string;
   pinned?: boolean;
+  readOnly?: boolean;
   canDrop?: boolean;
   [key: string]: any;
 }
@@ -26,7 +27,7 @@ export const pinedPrefix = "Pined";
 const TreeFiles = React.memo(
   React.forwardRef(
     (
-      { path: p, level, elements, labelOverwrite, notLoaded, pinned, flatten, canDrop, ...rest }: TreeFilesProps,
+      { path: p, level, elements, labelOverwrite, notLoaded, pinned, readOnly, flatten, canDrop, ...rest }: TreeFilesProps,
       ref: React.Ref<HTMLLIElement>,
     ) => {
       const { t } = useTranslation();
@@ -114,6 +115,7 @@ const TreeFiles = React.memo(
             loading={loading}
             notLoaded={notLoaded && !parentsCache?.children}
             pinned={pinned}
+            readOnly={readOnly}
             {...rest}
           >
             {!flatten && childTreeFiles.length > 0

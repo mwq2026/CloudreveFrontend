@@ -61,6 +61,7 @@ export interface GroupSetting {
   max_walked_files?: number;
   trash_retention?: number;
   redirected_source?: boolean;
+  default_pinned?: number[];
 }
 
 export interface AdminListGroupResponse {
@@ -301,6 +302,7 @@ export interface UserSetting {
 export interface PinedFile {
   uri: string;
   name?: string;
+  read_only?: boolean;
 }
 
 export interface ListStoragePolicyResponse {

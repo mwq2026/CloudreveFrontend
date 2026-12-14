@@ -62,6 +62,7 @@ export interface CustomContentProps extends TreeItemContentProps {
   fileIcon?: StartIcon;
   loading?: boolean;
   pinned?: boolean;
+  readOnly?: boolean;
   canDrop?: boolean;
 }
 
@@ -73,6 +74,7 @@ export interface TreeFileProps extends TreeItemProps {
   fileIcon?: StartIcon;
   loading?: boolean;
   pinned?: boolean;
+  readOnly?: boolean;
   canDrop?: boolean;
 }
 
@@ -226,12 +228,12 @@ const CustomContent = React.memo(
     );
 
     const onMouseEnter = useCallback(() => {
-      if (props.pinned) setShowDelete(true);
-    }, [setShowDelete, props.pinned]);
+      if (props.pinned && !props.readOnly) setShowDelete(true);
+    }, [setShowDelete, props.pinned, props.readOnly]);
 
     const onMouseLeave = useCallback(() => {
-      if (props.pinned) setShowDelete(false);
-    }, [setShowDelete, props.pinned]);
+      if (props.pinned && !props.readOnly) setShowDelete(false);
+    }, [setShowDelete, props.pinned, props.readOnly]);
 
     const [drag, drop, isOver, isDragging] = useFileDrag({
       file,
@@ -283,9 +285,9 @@ const CustomContent = React.memo(
 const TreeFile = React.memo(
   React.forwardRef(function CustomTreeItem(props: TreeFileProps, ref: React.Ref<HTMLLIElement>) {
     const contentProps = useMemo(() => {
-      const { level, file, notLoaded, fileIcon, loading, pinned, canDrop } = props;
-      return { level, file, notLoaded, fileIcon, loading, pinned, canDrop };
-    }, [props.level, props.file, props.notLoaded, props.fileIcon, props.loading, props.canDrop, props.pinned]);
+      const { level, file, notLoaded, fileIcon, loading, pinned, readOnly, canDrop } = props;
+      return { level, file, notLoaded, fileIcon, loading, pinned, readOnly, canDrop };
+    }, [props.level, props.file, props.notLoaded, props.fileIcon, props.loading, props.canDrop, props.pinned, props.readOnly]);
     return (
       <StyledTreeItemRoot
         ContentComponent={CustomContent}
