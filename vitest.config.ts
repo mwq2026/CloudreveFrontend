@@ -8,6 +8,7 @@ export default defineConfig({
       "src/component/Viewers/MarkdownEditor/**/*.test.{ts,tsx}",
       "src/component/Viewers/ModelViewer/**/*.test.{ts,tsx}",
       "src/component/Frame/AnnouncementDialog.test.tsx",
+      "src/component/Admin/Settings/UserSession/SubAddressEmailSetting.test.tsx",
     ],
     testTimeout: 10000,
   },
