@@ -188,6 +188,7 @@ const Settings = () => {
                     "email_domain_filter_mode",
                     "email_domain_filter_rules",
                     "email_active",
+                    "default_symbolics",
                     "default_group",
                     "authn_enabled",
                     "expose_user_email",

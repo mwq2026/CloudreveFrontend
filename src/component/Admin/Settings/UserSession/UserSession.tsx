@@ -127,9 +127,12 @@ const UserSession = () => {
                 <NoMarginHelperText>{t("settings.defaultGroupDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
-            <SettingForm title={t("settings.defaultSymbolics")} lgWidth={5} pro>
-              <FormControl>
-                <SharesInput />
+            <SettingForm title={t("settings.defaultSymbolics")} lgWidth={5}>
+              <FormControl fullWidth>
+                <SharesInput
+                  value={defaultSymbolics}
+                  onChange={(ids) => setSettings({ default_symbolics: JSON.stringify(ids) })}
+                />
                 <NoMarginHelperText>
                   <Trans
                     i18nKey="settings.defaultSymbolicsDes"

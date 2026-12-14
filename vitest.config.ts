@@ -10,6 +10,7 @@ export default defineConfig({
       "src/component/Frame/AnnouncementDialog.test.tsx",
       "src/component/Admin/Settings/UserSession/SubAddressEmailSetting.test.tsx",
       "src/component/Admin/Settings/UserSession/EmailDomainFilterSetting.test.tsx",
+      "src/component/Admin/Common/SharesInput.test.tsx",
     ],
     testTimeout: 10000,
   },
