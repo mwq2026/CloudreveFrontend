@@ -165,6 +165,7 @@ const Settings = () => {
                     "siteDes",
                     "siteURL",
                     "siteScript",
+                    "site_announcement",
                     "pwa_small_icon",
                     "pwa_medium_icon",
                     "pwa_large_icon",

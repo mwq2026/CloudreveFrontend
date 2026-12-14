@@ -116,6 +116,7 @@ export interface OAuthGrant {
 }
 
 export interface PatchUserSetting {
+  seen_announcement_revision?: string;
   nick?: string;
   language?: string;
   preferred_theme?: string;

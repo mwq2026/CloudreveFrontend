@@ -7,6 +7,7 @@ export default defineConfig({
     include: [
       "src/component/Viewers/MarkdownEditor/**/*.test.{ts,tsx}",
       "src/component/Viewers/ModelViewer/**/*.test.{ts,tsx}",
+      "src/component/Frame/AnnouncementDialog.test.tsx",
     ],
     testTimeout: 10000,
   },

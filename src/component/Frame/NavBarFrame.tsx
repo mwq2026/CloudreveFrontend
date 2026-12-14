@@ -15,6 +15,7 @@ import AppDrawer from "./NavBar/AppDrawer.tsx";
 import Main from "./NavBar/AppMain.tsx";
 import SplitHandle from "./NavBar/SplitHandle.tsx";
 import TopAppBar from "./NavBar/TopAppBar.tsx";
+import AnnouncementDialog from "./AnnouncementDialog.tsx";
 
 export enum PageVariant {
   default,
@@ -56,6 +57,7 @@ const NavBarFrame = ({ variant }: NavBarFrameProps) => {
           {!isMobile && variant != PageVariant.dashboard && !isTouch && <DragLayer />}
           {!isMobile && !isTouch && <SplitHandle />}
           <TopAppBar />
+          <AnnouncementDialog />
           {!isMobile && <AppDrawer />}
           {variant != PageVariant.dashboard && <ContextMenu fmIndex={FileManagerIndex.main} />}
           <Dialogs />
