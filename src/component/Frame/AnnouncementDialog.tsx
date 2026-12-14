@@ -11,15 +11,19 @@ const AnnouncementDialog = () => {
   const { t } = useTranslation(["dashboard", "common"]);
   const basic = useAppSelector((state) => state.siteConfig.basic);
   const [saving, setSaving] = useState(false);
+  const [dismissedRevision, setDismissedRevision] = useState<string | null>(null);
   const announcement =
     basic.loaded === ConfigLoadState.Loaded && basic.config.user && !basic.config.user.anonymous
       ? basic.config.announcement
       : undefined;
+  const visibleAnnouncement =
+    announcement && announcement.revision !== dismissedRevision ? announcement : undefined;
   const dismiss = async () => {
-    if (!announcement || saving) return;
+    if (!visibleAnnouncement || saving) return;
     setSaving(true);
     try {
-      await dispatch(sendUpdateUserSetting({ seen_announcement_revision: announcement.revision }));
+      await dispatch(sendUpdateUserSetting({ seen_announcement_revision: visibleAnnouncement.revision }));
+      setDismissedRevision(visibleAnnouncement.revision);
       await dispatch(updateSiteConfig());
     } catch {
       // The request layer reports the error; keep the announcement visible for retry.
@@ -28,11 +32,11 @@ const AnnouncementDialog = () => {
     }
   };
   return (
-    <Dialog open={!!announcement} aria-labelledby="announcement-title">
+    <Dialog open={!!visibleAnnouncement} aria-labelledby="announcement-title">
       <DialogTitle id="announcement-title">{t("dashboard:settings.announcement")}</DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-          {announcement?.text}
+          {visibleAnnouncement?.text}
         </DialogContentText>
       </DialogContent>
       <DialogActions>

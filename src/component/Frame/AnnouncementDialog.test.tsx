@@ -63,6 +63,23 @@ describe("AnnouncementDialog", () => {
     expect(button!.disabled).toBe(false);
     expect(mocks.reload).not.toHaveBeenCalled();
   });
+  it("hides the dismissed revision even if site config refresh fails, and shows a newer revision", async () => {
+    mocks.dispatch.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("reload failed"));
+    await act(async () => root.render(<AnnouncementDialog />));
+    const button = Array.from(document.body.querySelectorAll("button")).find(
+      (item) => item.textContent === "common:ok",
+    );
+    await act(async () => {
+      button!.click();
+    });
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="dialog"]')).toBeNull();
+    });
+    mocks.basic.config = { user: { id: "u1" }, announcement: { text: "Updated notice", revision: "rev-2" } };
+    await act(async () => root.render(<AnnouncementDialog />));
+    expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(document.body.textContent).toContain("Updated notice");
+  });
   it.each([
     ["cached configuration", 1, { user: { id: "u1" }, announcement: { text: "x", revision: "rev" } }],
     ["anonymous user", 2, { user: { anonymous: true }, announcement: { text: "x", revision: "rev" } }],
