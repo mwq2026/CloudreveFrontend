@@ -1729,7 +1729,7 @@
     "customPaymentEndpointDes": "決済注文作成時リクエスト用API URL",
     "appFeedback": "フィードバックページURL",
     "appForum": "ユーザーフォーラムURL",
-    "appLinkDes": "アプリ設定画面に表示するURL（空欄の場合は非表示。VOL認証有効時のみ有効）"
+    "appLinkDes": "アプリの設定画面に表示します。空欄の場合は非表示です。利用可否はアプリのバージョンとライセンスに依存します。"
   },
   "pro": {
     "title": "Pro版限定機能",

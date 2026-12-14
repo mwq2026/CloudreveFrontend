@@ -44,6 +44,8 @@ export interface SiteConfig {
   };
   max_batch_size?: number;
   app_promotion?: boolean;
+  app_feedback?: string;
+  app_forum?: string;
   desktop_app_promotion?: boolean;
   thumbnail_width?: number;
   thumbnail_height?: number;

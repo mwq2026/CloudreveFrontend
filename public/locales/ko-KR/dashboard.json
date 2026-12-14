@@ -1726,7 +1726,7 @@
     "customPaymentEndpointDes": "결제 주문 생성 시 요청하는 인터페이스 URL",
     "appFeedback": "피드백 페이지 URL",
     "appForum": "사용자 포럼 URL",
-    "appLinkDes": "앱 설정 페이지에 표시하는 데 사용되며, 비워두면 링크 버튼을 표시하지 않습니다. VOL 라이선스가 유효할 때만 이 설정이 적용됩니다."
+    "appLinkDes": "모바일 앱에 표시됩니다. 비워두면 메뉴가 숨겨집니다. 사용 가능 여부는 앱 버전과 라이선스에 따라 달라집니다."
   },
   "pro": {
     "title": "Pro 버전 전용 기능",

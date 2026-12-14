@@ -13,6 +13,7 @@ export default defineConfig({
       "src/component/Admin/Common/SharesInput.test.tsx",
       "src/component/Admin/Group/EditGroup/DefaultPinnedSection.test.tsx",
       "src/component/Admin/User/UserDialog/UserForm.test.tsx",
+      "src/component/Admin/Settings/SiteInformation/AppLinksSetting.test.tsx",
     ],
     testTimeout: 10000,
   },

@@ -1729,7 +1729,7 @@
     "customPaymentEndpointDes": "URL do żądania podczas tworzenia zamówienia płatności.",
     "appFeedback": "URL opinii",
     "appForum": "URL forum użytkowników",
-    "appLinkDes": "Zostanie wyświetlony w kliencie mobilnym, pozostaw puste, aby ukryć element menu. To ustawienie zadziała tylko, jeśli licencja VOL jest ważna."
+    "appLinkDes": "Wyświetlane w aplikacji mobilnej. Pozostaw puste, aby ukryć menu. Dostępność zależy od wersji i licencji aplikacji."
   },
   "pro": {
     "title": "Ekskluzywne funkcje edycji Pro",

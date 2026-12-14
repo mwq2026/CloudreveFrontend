@@ -1729,7 +1729,7 @@
     "customPaymentEndpointDes": "创建支付订单时请求的接口 URL。",
     "appFeedback": "反馈页面 URL",
     "appForum": "用户论坛 URL",
-    "appLinkDes": "用于在 App 设置页面展示，留空即不展示链接按钮，仅当 VOL 授权有效时此项设置才会生效。"
+    "appLinkDes": "用于在移动应用中展示，留空则隐藏菜单项。实际可用性取决于应用版本及授权。"
   },
   "pro": {
     "title": "Pro 版本专属功能",

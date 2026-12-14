@@ -1729,7 +1729,7 @@
     "customPaymentEndpointDes": "建立支付訂單時請求的介面 URL",
     "appFeedback": "反饋頁面 URL",
     "appForum": "使用者論壇 URL",
-    "appLinkDes": "用於在 App 設定頁面展示，留空即不展示連結按鈕，僅當 VOL 授權有效時此項設定才會生效。"
+    "appLinkDes": "用於在行動應用程式中顯示，留空則隱藏選單項目。實際可用性取決於應用程式版本及授權。"
   },
   "pro": {
     "title": "Pro 版本專屬功能",

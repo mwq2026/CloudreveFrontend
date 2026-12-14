@@ -1727,7 +1727,7 @@
     "customPaymentEndpointDes": "URL à demander lors de la création d'une commande de paiement.",
     "appFeedback": "URL de feedback",
     "appForum": "URL du forum utilisateur",
-    "appLinkDes": "Sera affiché dans le client mobile, laisser vide pour cacher l'élément de menu. Ce paramètre ne prendra effet que si la licence VOL est valide."
+    "appLinkDes": "Affiché dans l’application mobile. Laissez vide pour masquer le menu. La disponibilité dépend de la version et de la licence de l’application."
   },
   "pro": {
     "title": "Fonctionnalités exclusives de la version Pro",

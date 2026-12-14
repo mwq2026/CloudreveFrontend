@@ -1727,7 +1727,7 @@
     "customPaymentEndpointDes": "URL a ser solicitada al crear una orden de pago.",
     "appFeedback": "URL de Retroalimentación",
     "appForum": "URL del foro de usuarios",
-    "appLinkDes": "Será mostrado en el cliente móvil, dejar vacío para ocultar el elemento del menú. Esta configuración tendrá efecto solo si la licencia VOL es válida."
+    "appLinkDes": "Se muestra en la aplicación móvil. Déjalo vacío para ocultar el menú. La disponibilidad depende de la versión y licencia de la aplicación."
   },
   "pro": {
     "title": "Funciones exclusivas de la edición Pro",

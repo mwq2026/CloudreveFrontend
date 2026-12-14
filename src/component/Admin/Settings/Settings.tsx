@@ -174,6 +174,8 @@ const Settings = () => {
                     "tos_url",
                     "privacy_policy_url",
                     "show_app_promotion",
+                    "app_feedback",
+                    "app_forum",
                     "show_desktop_app_promotion",
                   ]}
                 >

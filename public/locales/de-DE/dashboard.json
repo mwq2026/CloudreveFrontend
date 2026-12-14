@@ -1734,7 +1734,7 @@
     "customPaymentEndpointDes": "URL, die beim Erstellen einer Zahlungsbestellung angefordert werden soll.",
     "appFeedback": "Feedback-URL",
     "appForum": "Benutzerforum-URL",
-    "appLinkDes": "Wird im mobilen Client angezeigt, leer lassen um Menüelement zu verstecken. Diese Einstellung wird nur wirksam, wenn die VOL-Lizenz gültig ist."
+    "appLinkDes": "Wird im mobilen Client angezeigt. Leer lassen, um den Menüpunkt auszublenden. Die Verfügbarkeit hängt von App-Version und Lizenz ab."
   },
   "abuseReport": {
     "deleteXAbuseReports": "{{num}} Missbrauchsmeldungen löschen",

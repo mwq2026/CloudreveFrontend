@@ -7,6 +7,7 @@ import { DenseFilledTextField } from "../../../Common/StyledComponents.tsx";
 import SettingForm from "../../../Pages/Setting/SettingForm.tsx";
 import { NoMarginHelperText, SettingSection, SettingSectionContent, StyledInputAdornment } from "../Settings.tsx";
 import { SettingContext } from "../SettingWrapper.tsx";
+import AppLinksSetting from "./AppLinksSetting.tsx";
 import GeneralImagePreview from "./GeneralImagePreview.tsx";
 import LogoPreview from "./LogoPreview.tsx";
 import SiteURLInput from "./SiteURLInput.tsx";
@@ -235,25 +236,7 @@ const SiteInformation = () => {
                 <NoMarginHelperText>{t("vas.showAppPromotionDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
-            <SettingForm title={t("vas.appFeedback")} lgWidth={5} pro>
-              <FormControl fullWidth>
-                <DenseFilledTextField
-                  fullWidth
-                  slotProps={{
-                    input: {
-                      readOnly: true,
-                    },
-                  }}
-                />
-                <NoMarginHelperText>{t("vas.appLinkDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-            <SettingForm title={t("vas.appForum")} lgWidth={5} pro>
-              <FormControl fullWidth>
-                <DenseFilledTextField fullWidth slotProps={{ input: { readOnly: true } }} />
-                <NoMarginHelperText>{t("vas.appLinkDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
+            <AppLinksSetting />
           </SettingSectionContent>
         </SettingSection>
         <SettingSection>
