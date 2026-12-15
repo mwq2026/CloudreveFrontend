@@ -128,6 +128,7 @@ export enum TaskType {
   create_archive = "create_archive",
   extract_archive = "extract_archive",
   remote_download = "remote_download",
+  relocate = "relocate",
   media_metadata = "media_meta",
   entity_recycle_routine = "entity_recycle_routine",
   explicit_entity_recycle = "explicit_entity_recycle",

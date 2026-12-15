@@ -18,7 +18,7 @@ import { GroupPermission } from "../../../../api/user";
 import Boolset from "../../../../util/boolset";
 import SizeInput from "../../../Common/SizeInput";
 import { DenseFilledTextField } from "../../../Common/StyledComponents";
-import SettingForm, { ProChip } from "../../../Pages/Setting/SettingForm";
+import SettingForm from "../../../Pages/Setting/SettingForm";
 import ProDialog from "../../Common/ProDialog";
 import { NoMarginHelperText, SettingSection, SettingSectionContent } from "../../Settings/Settings";
 import { AnonymousGroupID } from "../GroupRow";
@@ -196,15 +196,22 @@ const FileManagementSection = () => {
               </SettingForm>
             </Collapse>
             <SettingForm lgWidth={5}>
-              <FormControl fullWidth onClick={onProClick}>
+              <FormControl fullWidth>
                 <FormControlLabel
-                  control={<Switch checked={false} />}
-                  label={
-                    <Box sx={{ display: "flex", alignItems: "center" }}>
-                      {t("group.migratePolicy")}
-                      <ProChip size="small" label="Pro" />
-                    </Box>
+                  control={
+                    <Switch
+                      checked={permission.enabled(GroupPermission.relocate)}
+                      onChange={(e) =>
+                        setGroup((p: GroupEnt) => ({
+                          ...p,
+                          permissions: new Boolset(p.permissions)
+                            .set(GroupPermission.relocate, e.target.checked)
+                            .toString(),
+                        }))
+                      }
+                    />
                   }
+                  label={t("group.migratePolicy")}
                 />
                 <NoMarginHelperText>{t("group.migratePolicyDes")}</NoMarginHelperText>
               </FormControl>
@@ -330,15 +337,22 @@ const FileManagementSection = () => {
               </FormControl>
             </SettingForm>
             <SettingForm lgWidth={5}>
-              <FormControl fullWidth onClick={onProClick}>
+              <FormControl fullWidth>
                 <FormControlLabel
-                  control={<Switch checked={false} />}
-                  label={
-                    <Box sx={{ display: "flex", alignItems: "center" }}>
-                      {t("group.allowSelectNode")}
-                      <ProChip size="small" label="Pro" />
-                    </Box>
+                  control={
+                    <Switch
+                      checked={permission.enabled(GroupPermission.allow_select_node)}
+                      onChange={(e) =>
+                        setGroup((p: GroupEnt) => ({
+                          ...p,
+                          permissions: new Boolset(p.permissions)
+                            .set(GroupPermission.allow_select_node, e.target.checked)
+                            .toString(),
+                        }))
+                      }
+                    />
                   }
+                  label={t("group.allowSelectNode")}
                 />
                 <NoMarginHelperText>{t("group.allowSelectNodeDes")}</NoMarginHelperText>
               </FormControl>

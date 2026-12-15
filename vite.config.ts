@@ -27,6 +27,11 @@ export default defineConfig({
           "**/*ModelCanvas*",
           "**/*draco*",
           "**/*basis*",
+          "**/*open-file-viewer*",
+          "**/*echarts*",
+          "**/*cytoscape*",
+          "**/*ofv-*",
+          "**/assets/ofv/**",
         ],
         maximumFileSizeToCacheInBytes: 10000000,
         navigateFallbackDenylist: [/^\/pdfviewer.html/, /^\/api\/(.+)/, /^\/f\/(.+)/, /^\/s\/(.+)/],
@@ -78,9 +83,17 @@ export default defineConfig({
   define: {
     __ASSETS_VERSION__: JSON.stringify(process.env.npm_package_version),
   },
+  resolve: {
+    dedupe: ["react", "react-dom", "three", "pdfjs-dist", "mermaid"],
+  },
+  optimizeDeps: {
+    exclude: ["emf-converter"],
+  },
   build: {
     outDir: "build", // keep same as v3 with minimal changes
     rollupOptions: {
+      maxParallelFileOps: 2,
+      external: ["@napi-rs/canvas", "/assets/ofv/core.mjs"],
       output: {
         manualChunks: (id) => {
           const chunkMap = {
@@ -128,6 +141,10 @@ export default defineConfig({
             "three-stl": ["three/examples/jsm/loaders/STLLoader"],
             "three-ply": ["three/examples/jsm/loaders/PLYLoader"],
             "three-tga": ["three/examples/jsm/loaders/TGALoader"],
+            "ofv-core": ["@open-file-viewer/core", "@open-file-viewer/react"],
+            "ofv-echarts": ["node_modules/echarts", "node_modules/zrender"],
+            "ofv-cytoscape": ["node_modules/cytoscape"],
+            "ofv-office": ["node_modules/xlsx", "node_modules/mammoth", "node_modules/docx-preview", "node_modules/@aiden0z/pptx-renderer"],
           };
 
           // https://github.com/vitejs/vite/issues/5189#issuecomment-2175410148

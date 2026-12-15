@@ -15,6 +15,7 @@ export interface User {
   email?: string;
   nickname: string;
   status?: any /* user.Status */;
+  role?: "standard" | "preview_viewer";
   avatar?: string;
   created_at: any /* time.Time */;
   preferred_theme?: string;
@@ -90,10 +91,16 @@ export const GroupPermission = {
   archive_task: 5,
   webdav_proxy: 6,
   share_download: 7,
+  share_free: 8,
   remote_download: 9,
+  relocate: 10,
   redirected_source: 11,
   advance_delete: 12,
+  allow_select_node: 13,
+  set_anonymous_permission: 14,
+  set_explicit_user: 15,
   unique_direct_link: 17,
+  folder_direct_link: 18,
 };
 
 export interface UserSettings {

@@ -9,11 +9,11 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { useContext, useState } from "react";
+import { useCallback, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { AuditLogType } from "../../../../api/explorer";
-import { ProChip } from "../../../Pages/Setting/SettingForm";
-import ProDialog from "../../Common/ProDialog";
+import { DenseFilledTextField } from "../../../Common/StyledComponents";
+import SettingForm from "../../../Pages/Setting/SettingForm";
 import { NoMarginHelperText, SettingSection, SettingSectionContent } from "../Settings";
 import { SettingContext } from "../SettingWrapper";
 
@@ -123,7 +123,6 @@ export const eventCategories = {
   },
 };
 
-// Get event name from AuditLogType
 export const getEventName = (eventType: number): string => {
   return Object.entries(AuditLogType).find(([_, value]) => value === eventType)?.[0] || `event_${eventType}`;
 };
@@ -131,68 +130,133 @@ export const getEventName = (eventType: number): string => {
 const Events = () => {
   const { t } = useTranslation("dashboard");
   const { formRef, setSettings, values } = useContext(SettingContext);
-  const [proOpen, setProOpen] = useState(false);
 
-  const handleProClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setProOpen(true);
-  };
+  const selectedEvents = useMemo<Set<number>>(() => {
+    try {
+      const parsed = JSON.parse(values.audit_log_events || "[]");
+      if (Array.isArray(parsed)) {
+        return new Set<number>(parsed.map((v) => Number(v)));
+      }
+    } catch {
+      // ignore malformed json
+    }
+    return new Set<number>();
+  }, [values.audit_log_events]);
+
+  const updateEvents = useCallback(
+    (next: Set<number>) => {
+      setSettings({
+        audit_log_events: JSON.stringify(Array.from(next).sort((a, b) => a - b)),
+      });
+    },
+    [setSettings],
+  );
+
+  const toggleSingle = useCallback(
+    (eventType: number) => {
+      const next = new Set(selectedEvents);
+      if (next.has(eventType)) {
+        next.delete(eventType);
+      } else {
+        next.add(eventType);
+      }
+      updateEvents(next);
+    },
+    [selectedEvents, updateEvents],
+  );
+
+  const toggleCategory = useCallback(
+    (events: number[]) => {
+      const next = new Set(selectedEvents);
+      const allSelected = events.every((e) => next.has(e));
+      if (allSelected) {
+        events.forEach((e) => next.delete(e));
+      } else {
+        events.forEach((e) => next.add(e));
+      }
+      updateEvents(next);
+    },
+    [selectedEvents, updateEvents],
+  );
 
   return (
     <Box component={"form"} ref={formRef} onSubmit={(e) => e.preventDefault()}>
-      <ProDialog open={proOpen} onClose={() => setProOpen(false)} />
       <Stack spacing={5}>
         <SettingSection>
           <Typography variant="h6" sx={{ display: "flex", alignItems: "center" }}>
-            {t("settings.auditLog")} <ProChip label="Pro" color="primary" size="small" />
+            {t("settings.auditLog")}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             {t("settings.auditLogDes")}
           </Typography>
 
-          {Object.entries(eventCategories).map(([categoryKey, category]) => (
-            <SettingSection key={categoryKey} onClick={handleProClick}>
-              <Box>
-                <Typography variant="subtitle1">{t(category.title)}</Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t(category.description)}
-                </Typography>
-              </Box>
+          <SettingSectionContent>
+            <SettingForm title={t("settings.auditLogRetention", "Audit Log Retention (Days)")} lgWidth={5}>
+              <FormControl fullWidth>
+                <DenseFilledTextField
+                  type="number"
+                  value={values.audit_log_retention_days ?? "90"}
+                  onChange={(e) => setSettings({ audit_log_retention_days: e.target.value })}
+                />
+                <NoMarginHelperText>
+                  {t("settings.auditLogRetentionDes", "Audit logs older than this number of days are automatically purged (0 = keep forever).")}
+                </NoMarginHelperText>
+              </FormControl>
+            </SettingForm>
+          </SettingSectionContent>
 
-              <SettingSectionContent>
-                <FormControl component="fieldset">
-                  <FormGroup>
-                    <FormControlLabel
-                      slotProps={{
-                        typography: {
-                          variant: "body2",
-                        },
-                      }}
-                      control={<Checkbox size={"small"} checked={false} />}
-                      label={t("settings.toggleAll")}
-                    />
-                    <NoMarginHelperText>{t("settings.toggleAllDes")}</NoMarginHelperText>
-                  </FormGroup>
-                </FormControl>
-                <Grid container spacing={1}>
-                  {category.events.map((eventType) => (
-                    <Grid item xs={12} sm={6} md={4} lg={3} key={eventType}>
+          {Object.entries(eventCategories).map(([categoryKey, category]) => {
+            const allChecked = category.events.every((e) => selectedEvents.has(e));
+            const someChecked = !allChecked && category.events.some((e) => selectedEvents.has(e));
+            return (
+              <SettingSection key={categoryKey}>
+                <Box>
+                  <Typography variant="subtitle1">{t(category.title)}</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {t(category.description)}
+                  </Typography>
+                </Box>
+
+                <SettingSectionContent>
+                  <FormControl component="fieldset">
+                    <FormGroup>
                       <FormControlLabel
-                        slotProps={{
-                          typography: {
-                            variant: "body2",
-                          },
-                        }}
-                        control={<Checkbox size={"small"} checked={false} />}
-                        label={t(`settings.event.${getEventName(eventType)}`, getEventName(eventType))}
+                        slotProps={{ typography: { variant: "body2" } }}
+                        control={
+                          <Checkbox
+                            size={"small"}
+                            checked={allChecked}
+                            indeterminate={someChecked}
+                            onChange={() => toggleCategory(category.events)}
+                          />
+                        }
+                        label={t("settings.toggleAll")}
                       />
-                    </Grid>
-                  ))}
-                </Grid>
-              </SettingSectionContent>
-              <Divider sx={{ mt: 1 }} />
-            </SettingSection>
-          ))}
+                      <NoMarginHelperText>{t("settings.toggleAllDes")}</NoMarginHelperText>
+                    </FormGroup>
+                  </FormControl>
+                  <Grid container spacing={1}>
+                    {category.events.map((eventType) => (
+                      <Grid item xs={12} sm={6} md={4} lg={3} key={eventType}>
+                        <FormControlLabel
+                          slotProps={{ typography: { variant: "body2" } }}
+                          control={
+                            <Checkbox
+                              size={"small"}
+                              checked={selectedEvents.has(eventType)}
+                              onChange={() => toggleSingle(eventType)}
+                            />
+                          }
+                          label={t(`settings.event.${getEventName(eventType)}`, getEventName(eventType))}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                </SettingSectionContent>
+                <Divider sx={{ mt: 1 }} />
+              </SettingSection>
+            );
+          })}
         </SettingSection>
       </Stack>
     </Box>

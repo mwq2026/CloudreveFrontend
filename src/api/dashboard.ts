@@ -63,6 +63,7 @@ export interface GroupSetting {
   redirected_source?: boolean;
   default_pinned?: number[];
   allowed_nodes?: number[];
+  available_policies?: number[];
 }
 
 export interface AdminListGroupResponse {
@@ -246,6 +247,8 @@ export interface PolicySetting {
   qiniu_upload_cdn?: boolean;
   chunk_concurrency?: number;
   encryption?: boolean;
+  load_balance_policies?: { policy_id: number; weight?: number }[];
+  load_balance_strategy?: string;
 }
 
 export interface User extends CommonMixin {
@@ -254,6 +257,7 @@ export interface User extends CommonMixin {
   password?: string;
   settings?: UserSetting;
   status?: UserStatus;
+  role?: "standard" | "preview_viewer";
   storage?: number;
   avatar?: string;
   credit?: number;
@@ -261,6 +265,8 @@ export interface User extends CommonMixin {
   notify_date?: string;
   group_users?: number;
   previous_group?: number;
+  previous_group_id?: number;
+  score?: number;
   unmanaged_email?: boolean;
   edges: {
     group?: GroupEnt;
@@ -550,6 +556,7 @@ export interface ListTaskResponse {
 export interface Share extends CommonMixin {
   password?: string;
   views?: number;
+  price?: number;
   downloads?: number;
   expires?: string;
   remain_downloads?: number;

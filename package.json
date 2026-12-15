@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:markdown": "vitest run --config vitest.config.ts src/component/Viewers/MarkdownEditor",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build:ofv": "esbuild node_modules/@open-file-viewer/core/dist/index.js --bundle --format=esm --minify --platform=browser --external:@napi-rs/canvas --external:buffer --external:fs --external:fs/promises --external:path --external:os --external:stream --external:url --external:http --external:https --external:util --external:child_process --outfile=public/assets/ofv/core.mjs"
   },
   "dependencies": {
     "@codemirror/lang-markdown": "^6.2.5",
@@ -33,6 +34,8 @@
     "@mui/material": "^6.4.6",
     "@mui/x-date-pickers": "^6.20.2",
     "@mui/x-tree-view": "^6.17.0",
+    "@open-file-viewer/core": "^1.0.0",
+    "@open-file-viewer/react": "^1.0.0",
     "@reduxjs/toolkit": "^2.0.1",
     "@types/path-browserify": "^1.0.2",
     "@types/streamsaver": "^2.0.4",
@@ -63,7 +66,7 @@
     "notistack": "^3.0.1",
     "nuqs": "^2.3.1",
     "path-browserify": "^1.0.1",
-    "pdfjs-dist": "4.10.38",
+    "pdfjs-dist": "^6.5.438",
     "qrcode.react": "^4.1.0",
     "react": "^18.2.0",
     "react-animate-height": "^3.2.3",

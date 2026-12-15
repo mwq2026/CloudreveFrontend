@@ -7,7 +7,7 @@ import Boolset from "../../../../util/boolset";
 import SizeInput from "../../../Common/SizeInput";
 import { DenseFilledTextField } from "../../../Common/StyledComponents";
 import InPrivate from "../../../Icons/InPrivate";
-import SettingForm, { ProChip } from "../../../Pages/Setting/SettingForm";
+import SettingForm from "../../../Pages/Setting/SettingForm";
 import { NoMarginHelperText, SettingSection, SettingSectionContent } from "../../Settings/Settings";
 import { AnonymousGroupID } from "../GroupRow";
 import { GroupSettingContext } from "./GroupSettingWrapper";
@@ -81,9 +81,26 @@ const BasicInfoSection = () => {
             <SettingForm title={t("group.availablePolicies")} lgWidth={5}>
               <PolicySelectionInput value={values.edges.storage_policies?.id ?? 0} onChange={onPolicyChange} />
               <NoMarginHelperText>{t("group.availablePoliciesDes")}</NoMarginHelperText>
-              <NoMarginHelperText>
-                <ProChip size="small" label="Pro" sx={{ ml: 0 }} /> {t("group.availablePolicyDesPro")}
-              </NoMarginHelperText>
+              <DenseFilledTextField
+                fullWidth
+                sx={{ mt: 1 }}
+                placeholder="Extra available policy IDs (e.g. 2, 3)"
+                value={(values.settings?.available_policies ?? []).join(", ")}
+                onChange={(e) => {
+                  const ids = e.target.value
+                    .split(",")
+                    .map((s) => parseInt(s.trim(), 10))
+                    .filter((n) => !Number.isNaN(n) && n > 0);
+                  setGroup((prev: GroupEnt) => ({
+                    ...prev,
+                    settings: {
+                      ...prev.settings,
+                      available_policies: ids,
+                    },
+                  }));
+                }}
+              />
+              <NoMarginHelperText>{t("group.availablePolicyDesPro")}</NoMarginHelperText>
             </SettingForm>
             <SettingForm title={t("group.initialStorageQuota")} lgWidth={5}>
               <FormControl fullWidth>

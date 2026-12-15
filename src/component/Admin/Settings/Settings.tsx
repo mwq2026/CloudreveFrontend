@@ -283,7 +283,7 @@ const Settings = () => {
                 </SettingsWrapper>
               )}
               {tab === SettingsPageTab.VAS && (
-                <SettingsWrapper settings={[]}>
+                <SettingsWrapper settings={["audit_log_events", "audit_log_retention_days"]}>
                   <VAS />
                 </SettingsWrapper>
               )}
@@ -301,6 +301,8 @@ const Settings = () => {
                     "fromName",
                     "mail_activation_template",
                     "mail_reset_template",
+                  "mail_receipt_template",
+                  "mail_exceed_quota_template",
                   ]}
                 >
                   <Email />
@@ -326,7 +328,7 @@ const Settings = () => {
                 </SettingsWrapper>
               )}
               {tab === SettingsPageTab.Events && (
-                <SettingsWrapper settings={[]}>
+                <SettingsWrapper settings={["audit_log_events", "audit_log_retention_days"]}>
                   <Events />
                 </SettingsWrapper>
               )}

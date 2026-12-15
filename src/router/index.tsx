@@ -11,6 +11,8 @@ import DesktopCallback from "../component/Pages/Login/Signin/DesktopCallback.tsx
 import MobileCallback from "../component/Pages/Login/Signin/MobileCallback.tsx";
 import SignIn from "../component/Pages/Login/Signin/SignIn.tsx";
 import SignUp from "../component/Pages/Login/Signup.tsx";
+import SSOCallback from "../component/Pages/Login/SSOCallback.tsx";
+import VASPage from "../component/Pages/VAS/VASPage.tsx";
 import NoMatch from "../component/Pages/NoMatch.tsx";
 
 export const router = createBrowserRouter([
@@ -20,6 +22,13 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       { path: "/", element: <HomeRedirect /> },
+      {
+        path: "/portal",
+        async lazy() {
+          let { default: PortalBoard } = await import("../component/Pages/Portal/PortalBoard.tsx");
+          return { Component: PortalBoard };
+        },
+      },
       {
         path: "/",
         element: <HeadlessFrame />,
@@ -47,6 +56,10 @@ export const router = createBrowserRouter([
               {
                 path: "authorize",
                 element: <Authorize />,
+              },
+              {
+                path: "sso/callback/:provider",
+                element: <SSOCallback />,
               },
             ],
           },
@@ -78,6 +91,10 @@ export const router = createBrowserRouter([
         },
         children: [
           {
+            path: "/vas",
+            element: <VASPage />,
+          },
+          {
             path: "/admin",
             children: [
               {
@@ -89,6 +106,34 @@ export const router = createBrowserRouter([
                 async lazy() {
                   let { Home } = await import("../component/Admin/AdminBundle.tsx");
                   return { Component: Home };
+                },
+              },
+              {
+                path: "payment",
+                async lazy() {
+                  let { OrderList } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: OrderList };
+                },
+              },
+              {
+                path: "event",
+                async lazy() {
+                  let { EventList } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: EventList };
+                },
+              },
+              {
+                path: "abuse",
+                async lazy() {
+                  let { AbuseList } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: AbuseList };
+                },
+              },
+              {
+                path: "portal",
+                async lazy() {
+                  let { PortalManagement } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: PortalManagement };
                 },
               },
               {

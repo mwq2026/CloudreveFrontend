@@ -40,6 +40,7 @@ import SettingForm from "../SettingForm.tsx";
 import Disable2FADialog from "./Disable2FADialog.tsx";
 import Enable2FADialog from "./Enable2FADialog.tsx";
 import PasskeyList from "./PasskeyList.tsx";
+import SSOBindingSection from "./SSOBindingSection.tsx";
 import dayjs from "dayjs";
 
 export interface SecuritySettingProps {
@@ -355,6 +356,7 @@ const SecuritySetting = ({ setting, setSetting }: ProfileSettingProps) => {
           </List>
         </SettingForm>
       )}
+      <SSOBindingSection />
       <Enable2FADialog open={enable2FAOpen} onClose={() => setEnable2FAOpen(false)} on2FAEnabled={on2FAChange(true)} />
       <Disable2FADialog
         open={disable2FAOpen}

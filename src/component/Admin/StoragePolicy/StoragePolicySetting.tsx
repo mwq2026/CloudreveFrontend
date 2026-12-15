@@ -78,7 +78,7 @@ export const PolicyPropsMap: Record<PolicyType, PolicyProps> = {
     name: "policy.load_balance",
     img: "/static/img/lb.svg",
     wizardSize: "sm",
-    pro: true,
+    wizard: LoadBalanceWizard,
   },
   [PolicyType.remote]: {
     name: "policy.remote",

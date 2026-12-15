@@ -1,62 +1,81 @@
 import {
   Box,
-  Button,
   FormControl,
   FormControlLabel,
-  InputAdornment,
   Link,
+  MenuItem,
+  Select,
   Stack,
   Switch,
   Typography,
 } from "@mui/material";
-import { bindTrigger, usePopupState } from "material-ui-popup-state/hooks";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useMemo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { DenseFilledTextField } from "../../../Common/StyledComponents.tsx";
-import SettingForm, { ProChip } from "../../../Pages/Setting/SettingForm.tsx";
-import ProDialog from "../../Common/ProDialog.tsx";
+import SettingForm from "../../../Pages/Setting/SettingForm.tsx";
 import { NoMarginHelperText, SettingSection, SettingSectionContent } from "../Settings.tsx";
 import { SettingContext } from "../SettingWrapper.tsx";
 import GiftCodes from "./GiftCodes.tsx";
 import GroupProducts from "./GroupProducts.tsx";
-import PaymentProviders from "./PaymentProviders.tsx";
+import PaymentProviders, { PaymentProviderItem } from "./PaymentProviders.tsx";
 import StorageProducts from "./StorageProducts.tsx";
-interface CurrencyOption {
-  code: string;
-  symbol: string;
-  unit: number;
-  label: string;
-}
+
+const CURRENCIES = [
+  { code: "CNY", symbol: "¥", unit: 100, label: "CNY (¥)" },
+  { code: "USD", symbol: "$", unit: 100, label: "USD ($)" },
+  { code: "EUR", symbol: "€", unit: 100, label: "EUR (€)" },
+  { code: "JPY", symbol: "¥", unit: 1, label: "JPY (¥)" },
+  { code: "HKD", symbol: "HK$", unit: 100, label: "HKD (HK$)" },
+];
 
 const VAS = () => {
   const { t } = useTranslation("dashboard");
-  const [proOpen, setProOpen] = useState(false);
   const { formRef, setSettings, values } = useContext(SettingContext);
-  const currencyPopupState = usePopupState({
-    variant: "popover",
-    popupId: "currencySelector",
-  });
-  const paymentConfig = useMemo(() => JSON.parse(values.payment || "{}"), [values.payment]);
-  const storageProducts = useMemo(() => values.storage_products || "[]", [values.storage_products]);
-  const groupSellData = useMemo(() => values.group_sell_data || "[]", [values.group_sell_data]);
 
-  const onProClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setProOpen(true);
+  const vasEnabled = values.vas_enabled === "1" || values.vas_enabled === "true";
+
+  const paymentConfig = useMemo<{
+    currency: string;
+    currency_symbol: string;
+    currency_unit: number;
+    providers: PaymentProviderItem[];
+  }>(() => {
+    try {
+      const parsed = JSON.parse(values.payment || "{}");
+      return {
+        currency: parsed.currency || "CNY",
+        currency_symbol: parsed.currency_symbol || "¥",
+        currency_unit: parsed.currency_unit || 100,
+        providers: Array.isArray(parsed.providers) ? parsed.providers : [],
+      };
+    } catch {
+      return { currency: "CNY", currency_symbol: "¥", currency_unit: 100, providers: [] };
+    }
+  }, [values.payment]);
+
+  const updatePaymentConfig = (patch: Partial<typeof paymentConfig>) => {
+    setSettings({ payment: JSON.stringify({ ...paymentConfig, ...patch }) });
   };
 
   return (
     <Box component={"form"} ref={formRef}>
-      <ProDialog open={proOpen} onClose={() => setProOpen(false)} />
       <Stack spacing={5}>
         <SettingSection>
-          <Typography variant="h6" gutterBottom sx={{ display: "flex", alignItems: "center" }}>
-            {t("settings.creditAndVAS")} <ProChip label="Pro" color="primary" size="small" />
+          <Typography variant="h6" gutterBottom>
+            {t("settings.creditAndVAS")}
           </Typography>
-          <SettingSectionContent onClick={onProClick}>
+          <SettingSectionContent>
             <SettingForm lgWidth={5}>
               <FormControl fullWidth>
-                <FormControlLabel control={<Switch checked={false} />} label={t("settings.enableCredit")} />
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={vasEnabled}
+                      onChange={(e) => setSettings({ vas_enabled: e.target.checked ? "1" : "0" })}
+                    />
+                  }
+                  label={t("settings.enableCredit")}
+                />
                 <NoMarginHelperText>{t("settings.enableCreditDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
@@ -64,14 +83,22 @@ const VAS = () => {
             <Stack spacing={2}>
               <SettingForm title={t("settings.creditPrice")} lgWidth={5}>
                 <FormControl fullWidth>
-                  <DenseFilledTextField type="number" slotProps={{ input: { readOnly: true } }} value={1} />
+                  <DenseFilledTextField
+                    type="number"
+                    value={values.score_price ?? "1"}
+                    onChange={(e) => setSettings({ score_price: e.target.value })}
+                  />
                   <NoMarginHelperText>{t("settings.creditPriceDes")}</NoMarginHelperText>
                 </FormControl>
               </SettingForm>
 
               <SettingForm title={t("settings.shareScoreRate")} lgWidth={5}>
                 <FormControl fullWidth>
-                  <DenseFilledTextField type="number" value={80} slotProps={{ input: { readOnly: true } }} />
+                  <DenseFilledTextField
+                    type="number"
+                    value={values.share_score_rate ?? "80"}
+                    onChange={(e) => setSettings({ share_score_rate: e.target.value })}
+                  />
                   <NoMarginHelperText>{t("settings.shareScoreRateDes")}</NoMarginHelperText>
                 </FormControl>
               </SettingForm>
@@ -79,142 +106,101 @@ const VAS = () => {
 
             <SettingForm title={t("vas.banBufferPeriod")} lgWidth={5}>
               <FormControl fullWidth>
-                <DenseFilledTextField type="number" slotProps={{ input: { readOnly: true } }} value={864000} />
+                <DenseFilledTextField
+                  type="number"
+                  value={values.ban_buffer_period ?? "864000"}
+                  onChange={(e) => setSettings({ ban_buffer_period: e.target.value })}
+                />
                 <NoMarginHelperText>{t("vas.banBufferPeriodDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
 
             <SettingForm title={t("settings.cronNotifyUser")} lgWidth={5}>
               <FormControl fullWidth>
-                <DenseFilledTextField value={"@every 1h"} slotProps={{ input: { readOnly: true } }} />
-                <NoMarginHelperText>
-                  <Trans
-                    i18nKey="settings.cronDes"
-                    values={{
-                      des: t("settings.cronNotifyUserDes"),
-                    }}
-                    ns={"dashboard"}
-                    components={[<Link href="https://crontab.guru/" target="_blank" rel="noopener noreferrer" />]}
-                  />
-                </NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-
-            <SettingForm title={t("settings.cronBanUser")} lgWidth={5}>
-              <FormControl fullWidth>
-                <DenseFilledTextField value={"@every 1h"} slotProps={{ input: { readOnly: true } }} />
-                <NoMarginHelperText>
-                  <Trans
-                    i18nKey="settings.cronDes"
-                    values={{
-                      des: t("settings.cronBanUserDes"),
-                    }}
-                    ns={"dashboard"}
-                    components={[<Link href="https://crontab.guru/" target="_blank" rel="noopener noreferrer" />]}
-                  />
-                </NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-
-            <SettingForm lgWidth={5}>
-              <FormControl fullWidth>
-                <FormControlLabel control={<Switch checked={false} />} label={t("settings.anonymousPurchase")} />
-                <NoMarginHelperText>{t("settings.anonymousPurchaseDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-
-            <SettingForm lgWidth={5}>
-              <FormControl fullWidth>
-                <FormControlLabel control={<Switch checked={false} />} label={t("settings.shopNavEnabled")} />
-                <NoMarginHelperText>{t("settings.shopNavEnabledDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-          </SettingSectionContent>
-        </SettingSection>
-
-        <SettingSection>
-          <Typography variant="h6" gutterBottom sx={{ display: "flex", alignItems: "center" }}>
-            {t("settings.paymentSettings")} <ProChip label="Pro" color="primary" size="small" />
-          </Typography>
-          <SettingSectionContent onClick={onProClick}>
-            <SettingForm title={t("settings.currencyCode")} lgWidth={5}>
-              <FormControl fullWidth>
                 <DenseFilledTextField
-                  value="USD"
-                  slotProps={{
-                    input: {
-                      readOnly: true,
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <Button {...bindTrigger(currencyPopupState)}>{t("settings.selectCurrency")}</Button>
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
+                  value={values.cron_notify_user ?? "@every 1h"}
+                  onChange={(e) => setSettings({ cron_notify_user: e.target.value })}
                 />
-                <NoMarginHelperText>{t("settings.currencyCodeDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-
-            <SettingForm title={t("settings.currencySymbol")} lgWidth={5}>
-              <FormControl fullWidth>
-                <DenseFilledTextField value={"$"} slotProps={{ input: { readOnly: true } }} />
-                <NoMarginHelperText>{t("settings.currencySymbolDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-
-            <SettingForm title={t("settings.currencyUnit")} lgWidth={5}>
-              <FormControl fullWidth>
-                <DenseFilledTextField type="number" value={100} slotProps={{ input: { readOnly: true } }} />
-                <NoMarginHelperText>{t("settings.currencyUnitDes")}</NoMarginHelperText>
-              </FormControl>
-            </SettingForm>
-
-            <Box sx={{ mt: 2 }}>
-              <Typography variant="subtitle1" gutterBottom>
-                {t("settings.paymentProviders")}
-              </Typography>
-              <SettingForm lgWidth={6}>
-                <PaymentProviders />
-              </SettingForm>
-            </Box>
-          </SettingSectionContent>
-        </SettingSection>
-
-        <SettingSection>
-          <Typography variant="h6" gutterBottom sx={{ display: "flex", alignItems: "center" }}>
-            {t("settings.storageProductSettings")} <ProChip label="Pro" color="primary" size="small" />
-          </Typography>
-          <SettingSectionContent onClick={onProClick}>
-            <SettingForm lgWidth={12}>
-              <FormControl fullWidth>
-                <StorageProducts />
-                <NoMarginHelperText>{t("settings.storageProductsDes")}</NoMarginHelperText>
+                <NoMarginHelperText>
+                  <Trans
+                    i18nKey="settings.cronDes"
+                    values={{ des: t("settings.cronNotifyUserDes") }}
+                    ns={"dashboard"}
+                    components={[<Link href="https://crontab.guru/" target="_blank" rel="noopener noreferrer" />]}
+                  />
+                </NoMarginHelperText>
               </FormControl>
             </SettingForm>
           </SettingSectionContent>
         </SettingSection>
 
         <SettingSection>
-          <Typography variant="h6" gutterBottom sx={{ display: "flex", alignItems: "center" }}>
-            {t("settings.groupProductSettings")} <ProChip label="Pro" color="primary" size="small" />
+          <Typography variant="h6" gutterBottom>
+            {t("settings.paymentSettings")}
           </Typography>
-          <SettingSectionContent onClick={onProClick}>
-            <SettingForm lgWidth={12}>
-              <FormControl fullWidth>
-                <GroupProducts />
-                <NoMarginHelperText>{t("settings.groupProductsDes")}</NoMarginHelperText>
-              </FormControl>
+          <SettingSectionContent>
+            <SettingForm title={t("vas.currency", "Currency")} lgWidth={5}>
+              <Select
+                size="small"
+                fullWidth
+                value={paymentConfig.currency}
+                onChange={(e) => {
+                  const found = CURRENCIES.find((c) => c.code === e.target.value);
+                  if (found) {
+                    updatePaymentConfig({
+                      currency: found.code,
+                      currency_symbol: found.symbol,
+                      currency_unit: found.unit,
+                    });
+                  }
+                }}
+              >
+                {CURRENCIES.map((c) => (
+                  <MenuItem key={c.code} value={c.code}>
+                    {c.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </SettingForm>
+            <SettingForm title={t("vas.paymentProviders", "Payment Providers")} lgWidth={8}>
+              <PaymentProviders
+                providers={paymentConfig.providers}
+                onChange={(providers) => updatePaymentConfig({ providers })}
+              />
             </SettingForm>
           </SettingSectionContent>
         </SettingSection>
 
         <SettingSection>
-          <Typography variant="h6" gutterBottom sx={{ display: "flex", alignItems: "center" }}>
-            {t("giftCodes.giftCodesSettings")} <ProChip label="Pro" color="primary" size="small" />
+          <Typography variant="h6" gutterBottom>
+            {t("settings.storageProductSettings")}
           </Typography>
-          <SettingSectionContent onClick={onProClick}>
-            <GiftCodes storageProductsConfig={storageProducts} groupProductsConfig={groupSellData} />
+          <SettingSectionContent>
+            <StorageProducts
+              value={values.storage_products || "[]"}
+              onChange={(val) => setSettings({ storage_products: val })}
+            />
+          </SettingSectionContent>
+        </SettingSection>
+
+        <SettingSection>
+          <Typography variant="h6" gutterBottom>
+            {t("settings.groupProductSettings")}
+          </Typography>
+          <SettingSectionContent>
+            <GroupProducts
+              value={values.group_sell_data || "[]"}
+              onChange={(val) => setSettings({ group_sell_data: val })}
+            />
+          </SettingSectionContent>
+        </SettingSection>
+
+        <SettingSection>
+          <Typography variant="h6" gutterBottom>
+            {t("giftCodes.giftCodesSettings")}
+          </Typography>
+          <SettingSectionContent>
+            <GiftCodes />
           </SettingSectionContent>
         </SettingSection>
       </Stack>

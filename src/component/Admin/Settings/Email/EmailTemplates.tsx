@@ -85,7 +85,12 @@ const EmailTemplates: React.FC = () => {
       key: "mail_receipt_template",
       title: "receiptEmailTemplate",
       description: "receiptEmailTemplateDes",
-      pro: true,
+      magicVars: [
+        ...commonMagicVars,
+        ...userMagicVars,
+        { value: "Order No", name: "{{ .Order.OrderNo }}", example: "CR202601010001" },
+        { value: "Order Name", name: "{{ .Order.Name }}", example: "100GB Pack" },
+      ],
     },
     {
       key: "mail_activation_template",
@@ -105,7 +110,7 @@ const EmailTemplates: React.FC = () => {
       key: "mail_exceed_quota_template",
       title: "quotaExceededEmailTemplate",
       description: "quotaExceededEmailTemplateDes",
-      pro: true,
+      magicVars: [...commonMagicVars, ...userMagicVars],
     },
     {
       key: "mail_reset_template",

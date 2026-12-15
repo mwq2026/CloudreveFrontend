@@ -1,115 +1,159 @@
-import { Box, Chip, Stack, Table, TableBody, TableContainer, TableHead, TableRow } from "@mui/material";
-import { useSnackbar } from "notistack";
-import { useState } from "react";
+import { Add, ContentCopy, Delete, Refresh } from "@mui/icons-material";
+import {
+  Box,
+  Button,
+  Chip,
+  IconButton,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
-import { AnyAction } from "redux";
-import { ThunkDispatch } from "redux-thunk";
-import { NoWrapCell, SecondaryButton, StyledTableContainerPaper } from "../../../Common/StyledComponents.tsx";
-import Add from "../../../Icons/Add.tsx";
-import TablePagination from "../../Common/TablePagination.tsx";
+import {
+  adminCreateGiftCodes,
+  adminDeleteGiftCodes,
+  adminListGiftCodes,
+  GiftCodeItem,
+} from "../../../../api/pro.ts";
+import { useAppDispatch } from "../../../../redux/hooks.ts";
+import { DenseFilledTextField } from "../../../Common/StyledComponents.tsx";
 
-interface GiftCodesProps {
-  storageProductsConfig: string;
-  groupProductsConfig: string;
-}
-
-// Simplified GiftCode interface for our component use
-interface GiftCode {
-  id: number;
-  code: string;
-  used: boolean;
-  qyt: number;
-}
-
-// Pagination params
-interface PaginationParams {
-  page: number;
-  perPage: number;
-  total: number;
-}
-
-const GiftCodeStatusChip = ({ used }: { used: boolean }) => {
+const GiftCodes = () => {
   const { t } = useTranslation("dashboard");
-
-  return (
-    <Chip
-      color={used ? "default" : "success"}
-      label={used ? t("giftCodes.giftCodeUsed") : t("giftCodes.giftCodeUnused")}
-      size="small"
-    />
-  );
-};
-
-const GiftCodes = ({ storageProductsConfig, groupProductsConfig }: GiftCodesProps) => {
-  const { t } = useTranslation("dashboard");
-  const dispatch = useDispatch<ThunkDispatch<any, any, AnyAction>>();
-  const { enqueueSnackbar } = useSnackbar();
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [giftCodes, setGiftCodes] = useState<GiftCode[]>([]);
+  const dispatch = useAppDispatch();
+  const [codes, setCodes] = useState<GiftCodeItem[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // Pagination state
-  const [pagination, setPagination] = useState<PaginationParams>({
-    page: 1,
-    perPage: 10,
-    total: 0,
-  });
+  // Generator form state
+  const [type, setType] = useState<"score" | "storage_pack" | "group">("score");
+  const [name, setName] = useState("Bonus 100 Points");
+  const [q, setQ] = useState(100);
+  const [count, setCount] = useState(5);
 
-  const handleChangeRowsPerPage = (pageSize: number) => {
-    setPagination({
-      page: 1,
-      perPage: pageSize,
-      total: pagination.total,
-    });
+  const loadCodes = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await dispatch(adminListGiftCodes({ page: 1, page_size: 50 }));
+      setCodes(res.codes || []);
+    } finally {
+      setLoading(false);
+    }
+  }, [dispatch]);
+
+  useEffect(() => {
+    loadCodes();
+  }, [loadCodes]);
+
+  const handleGenerate = async () => {
+    await dispatch(adminCreateGiftCodes({ type, name, q, count }));
+    await loadCodes();
+  };
+
+  const handleDelete = async (id: number) => {
+    await dispatch(adminDeleteGiftCodes([id]));
+    await loadCodes();
   };
 
   return (
     <Stack spacing={2}>
-      <Box>
-        <SecondaryButton variant="contained" startIcon={<Add />} onClick={() => setDialogOpen(true)}>
-          {t("giftCodes.generateGiftCodes")}
-        </SecondaryButton>
-      </Box>
+      <Paper variant="outlined" sx={{ p: 2 }}>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} alignItems="center">
+          <Select
+            size="small"
+            value={type}
+            onChange={(e) => setType(e.target.value as "score" | "storage_pack" | "group")}
+            sx={{ minWidth: 140 }}
+          >
+            <MenuItem value="score">{t("application:vas.points", "Points")}</MenuItem>
+            <MenuItem value="storage_pack">{t("vas.storagePack", "Storage Pack")}</MenuItem>
+            <MenuItem value="group">{t("vas.groupMembership", "Group Upgrade")}</MenuItem>
+          </Select>
+          <DenseFilledTextField
+            size="small"
+            label={t("giftCodes.name", "Label")}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <DenseFilledTextField
+            size="small"
+            type="number"
+            label={type === "score" ? "Points" : type === "group" ? "Group ID" : "Size (Bytes)"}
+            value={q}
+            onChange={(e) => setQ(Number(e.target.value))}
+          />
+          <DenseFilledTextField
+            size="small"
+            type="number"
+            label={t("giftCodes.count", "Count")}
+            value={count}
+            onChange={(e) => setCount(Math.max(1, Math.min(200, Number(e.target.value))))}
+            sx={{ width: 90 }}
+          />
+          <Button variant="contained" size="small" startIcon={<Add />} onClick={handleGenerate} disabled={loading}>
+            {t("giftCodes.generate", "Generate")}
+          </Button>
+          <IconButton size="small" onClick={loadCodes} disabled={loading}>
+            <Refresh fontSize="small" />
+          </IconButton>
+        </Stack>
+      </Paper>
 
-      <StyledTableContainerPaper>
-        <TableContainer>
-          <Table size="small">
-            <TableHead>
+      <TableContainer component={Paper} variant="outlined">
+        <Table size="small">
+          <TableHead>
+            <TableRow>
+              <TableCell>{t("giftCodes.code", "Code")}</TableCell>
+              <TableCell>{t("giftCodes.type", "Type")}</TableCell>
+              <TableCell>{t("giftCodes.name", "Label")}</TableCell>
+              <TableCell>{t("giftCodes.value", "Value")}</TableCell>
+              <TableCell>{t("giftCodes.status", "Status")}</TableCell>
+              <TableCell align="right">{t("common:actions", "Actions")}</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {codes.length === 0 ? (
               <TableRow>
-                <NoWrapCell>#</NoWrapCell>
-                <NoWrapCell>{t("giftCodes.giftCodeProduct")}</NoWrapCell>
-                <NoWrapCell>{t("giftCodes.giftCodeAmount")}</NoWrapCell>
-                <NoWrapCell>{t("giftCodes.giftCode")}</NoWrapCell>
-                <NoWrapCell>{t("giftCodes.giftCodeStatus")}</NoWrapCell>
-                <NoWrapCell>{t("giftCodes.giftCodeUsedBy")}</NoWrapCell>
-                <NoWrapCell align="right"></NoWrapCell>
+                <TableCell colSpan={6} align="center">
+                  <Typography variant="body2" color="text.secondary" sx={{ py: 2 }}>
+                    {t("giftCodes.empty", "No gift codes generated yet.")}
+                  </Typography>
+                </TableCell>
               </TableRow>
-            </TableHead>
-            <TableBody>
-              {giftCodes.length === 0 && !loading && (
-                <TableRow>
-                  <NoWrapCell colSpan={6} align="center">
-                    {t("giftCodes.noGiftCodes")}
-                  </NoWrapCell>
+            ) : (
+              codes.map((c) => (
+                <TableRow key={c.id}>
+                  <TableCell sx={{ fontFamily: "monospace" }}>{c.code}</TableCell>
+                  <TableCell>{c.type}</TableCell>
+                  <TableCell>{c.name}</TableCell>
+                  <TableCell>{c.q}</TableCell>
+                  <TableCell>
+                    <Chip size="small" label={c.used ? "Used" : "Available"} color={c.used ? "default" : "success"} />
+                  </TableCell>
+                  <TableCell align="right">
+                    <Box sx={{ display: "inline-flex", gap: 0.5 }}>
+                      <IconButton size="small" onClick={() => navigator.clipboard?.writeText(c.code)}>
+                        <ContentCopy fontSize="small" />
+                      </IconButton>
+                      <IconButton size="small" color="error" onClick={() => handleDelete(c.id)}>
+                        <Delete fontSize="small" />
+                      </IconButton>
+                    </Box>
+                  </TableCell>
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
-        {pagination?.total > 0 && (
-          <Box sx={{ px: 1 }}>
-            <TablePagination
-              totalItems={pagination.total}
-              page={pagination.page}
-              rowsPerPage={pagination.perPage}
-              rowsPerPageOptions={[10, 25, 50, 100]}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-              onChange={(_, page) => setPagination({ ...pagination, page })}
-            />
-          </Box>
-        )}
-      </StyledTableContainerPaper>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </Stack>
   );
 };

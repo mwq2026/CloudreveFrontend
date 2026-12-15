@@ -64,6 +64,13 @@ const UserForm = ({ reload, setLoading }: { reload: () => void; setLoading: (loa
     [setUser],
   );
 
+  const onRoleChange = useCallback(
+    (e: SelectChangeEvent<unknown>) => {
+      setUser((prev) => ({ ...prev, role: e.target.value as "standard" | "preview_viewer" }));
+    },
+    [setUser],
+  );
+
   const onGroupChange = useCallback(
     (value: string) => {
       setUser((prev) => ({ ...prev, group_users: parseInt(value) }));
@@ -188,17 +195,46 @@ const UserForm = ({ reload, setLoading }: { reload: () => void; setLoading: (loa
             <SettingForm title={t("user.group")} noContainer lgWidth={6}>
               <GroupSelectionInput value={values.group_users?.toString() ?? ""} onChange={onGroupChange} fullWidth />
             </SettingForm>
-            <SettingForm title={t("application:vas.points")} noContainer lgWidth={6} pro>
+            <SettingForm title="用户角色 (Role)" noContainer lgWidth={6}>
+              <FormControl fullWidth>
+                <DenseSelect
+                  value={values.role || "standard"}
+                  onChange={onRoleChange}
+                  disabled={values.id === 1}
+                  inputProps={{ "aria-label": "用户角色" }}
+                >
+                  <SquareMenuItem value="standard">
+                    <ListItemText slotProps={{ primary: { variant: "body2" } }}>
+                      普通网盘用户 (Standard)
+                    </ListItemText>
+                  </SquareMenuItem>
+                  <SquareMenuItem value="preview_viewer">
+                    <ListItemText slotProps={{ primary: { variant: "body2" } }}>
+                      文件预览看板用户 (Preview Viewer)
+                    </ListItemText>
+                  </SquareMenuItem>
+                </DenseSelect>
+                <NoMarginHelperText>
+                  设为“文件预览看板用户”后，该用户登录后仅能查看和预览管理员分配的看板文件分组。
+                </NoMarginHelperText>
+              </FormControl>
+            </SettingForm>
+            <SettingForm title={t("application:vas.points")} noContainer lgWidth={6}>
               <DenseFilledTextField
                 slotProps={{
                   htmlInput: {
                     type: "number",
                     min: 0,
-                    readOnly: true,
                   },
                 }}
                 fullWidth
-                value={0}
+                value={values.score ?? 0}
+                onChange={(e) =>
+                  setUser((prev) => ({
+                    ...prev,
+                    score: Math.max(0, parseInt(e.target.value || "0", 10) || 0),
+                  }))
+                }
               />
             </SettingForm>
             <SettingForm title={t("user.password")} noContainer lgWidth={6}>
@@ -215,18 +251,33 @@ const UserForm = ({ reload, setLoading }: { reload: () => void; setLoading: (loa
                 type={"password"}
               />
             </SettingForm>
-            <SettingForm title={t("user.originUserGroup")} noContainer lgWidth={6} pro>
+            <SettingForm title={t("user.originUserGroup")} noContainer lgWidth={6}>
               <GroupSelectionInput
-                value={" "}
-                onChange={() => {}}
+                value={values.previous_group_id ? String(values.previous_group_id) : " "}
+                onChange={(val) =>
+                  setUser((prev) => ({
+                    ...prev,
+                    previous_group_id: val === " " ? undefined : parseInt(val, 10),
+                  }))
+                }
                 emptyText={t("user.noOriginUserGroup")}
                 emptyValue={" "}
                 fullWidth
               />
               <NoMarginHelperText>{t("user.originUserGroupDes")}</NoMarginHelperText>
             </SettingForm>
-            <SettingForm title={t("user.groupExpired")} noContainer lgWidth={6} pro>
-              <DenseFilledTextField fullWidth value={""} />
+            <SettingForm title={t("user.groupExpired")} noContainer lgWidth={6}>
+              <DenseFilledTextField
+                fullWidth
+                type="datetime-local"
+                value={values.group_expires ? values.group_expires.slice(0, 16) : ""}
+                onChange={(e) =>
+                  setUser((prev) => ({
+                    ...prev,
+                    group_expires: e.target.value ? new Date(e.target.value).toISOString() : undefined,
+                  }))
+                }
+              />
               <NoMarginHelperText>{t("user.groupExpiredDes")}</NoMarginHelperText>
             </SettingForm>
             <SettingForm title={t("user.createdAt")} noContainer lgWidth={6}>

@@ -3,7 +3,11 @@ import FileSetting from "./File/FileSetting";
 import FileSystem from "./FileSystem/Filesystem";
 import EditGroup from "./Group/EditGroup/EditGroup";
 import GroupSetting from "./Group/GroupSetting";
+import AbuseList from "./Abuse/AbuseList";
+import EventList from "./Event/EventList";
 import Home from "./Home/Home";
+import OrderList from "./Payment/OrderList";
+import PortalManagement from "./Portal/PortalManagement";
 import EditNode from "./Node/EditNode";
 import NodeSetting from "./Node/NodeSetting";
 import EditOAuthClient from "./OAuthClient/EditOAuthClient/EditOAuthClient";
@@ -25,7 +29,11 @@ export {
   FileSetting,
   FileSystem,
   GroupSetting,
+  AbuseList,
+  EventList,
   Home,
+  OrderList,
+  PortalManagement,
   NodeSetting,
   OAuthClientSetting,
   OauthCallback,

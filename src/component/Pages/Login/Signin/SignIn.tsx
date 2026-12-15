@@ -31,6 +31,7 @@ import PhaseCollectPassword from "../Phases/PhaseCollectPassword.tsx";
 import PhaseConsent from "../Phases/PhaseConsent.tsx";
 import PhaseForgetPassword from "../Phases/PhaseForgetPassword.tsx";
 import PhaseSignupNeeded from "../Phases/PhaseSignupNeeded.tsx";
+import SSOLoginButtons from "./SSOLoginButtons.tsx";
 import "../SideTransition.css";
 
 // Local storage key for OAuth redirect
@@ -529,6 +530,7 @@ const SignIn = ({ oauthConsent }: SignInProps) => {
     <Box>
       <PageTitle title={isOAuthFlow ? t("oauth.authorize") : t("login.signIn")} />
       <EmailLogin oauthConsent={oauthConsent} />
+      {!isOAuthFlow && <SSOLoginButtons />}
     </Box>
   );
 };

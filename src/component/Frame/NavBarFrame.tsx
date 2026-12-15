@@ -2,7 +2,8 @@ import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { createContext, useEffect } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import SessionManager from "../../session";
 import { setMobileDrawerOpen } from "../../redux/globalStateSlice.ts";
 import { useAppDispatch } from "../../redux/hooks.ts";
 import ContextMenu from "../FileManager/ContextMenu/ContextMenu.tsx";
@@ -39,12 +40,18 @@ const NavBarFrame = ({ variant }: NavBarFrameProps) => {
   const isTouch = useMediaQuery("(pointer: coarse)");
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
+    const login = SessionManager.currentLoginOrNull();
+    if (login?.user?.role === "preview_viewer") {
+      navigate("/portal", { replace: true });
+      return;
+    }
     if (isMobile) {
       dispatch(setMobileDrawerOpen(false));
     }
-  }, [location]);
+  }, [location, isMobile, dispatch, navigate]);
   return (
     <PageVariantContext.Provider value={variant ?? PageVariant.default}>
       <Box
