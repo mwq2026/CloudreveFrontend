@@ -34,8 +34,8 @@ export default function SSOLoginButtons() {
     setLoadingProvider(providerKey);
     try {
       const res = await dispatch(prepareSSO(providerKey));
-      if (res?.auth_url) {
-        window.location.assign(res.auth_url);
+      if (res?.url) {
+        window.location.assign(res.url);
       }
     } catch (err: any) {
       enqueueSnackbar({
@@ -68,7 +68,7 @@ export default function SSOLoginButtons() {
               fontWeight: 500,
             }}
           >
-            {loadingProvider === p.provider ? "正在跳转..." : `使用 ${p.name || p.provider.toUpperCase()} 登录`}
+            {loadingProvider === p.provider ? "正在跳转..." : `使用 ${p.display_name || p.provider.toUpperCase()} 登录`}
           </Button>
         ))}
       </Stack>

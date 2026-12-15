@@ -1,12 +1,13 @@
 import { Add, Delete } from "@mui/icons-material";
 import { Box, Button, FormControl, IconButton, MenuItem, Select, Stack, Typography } from "@mui/material";
-import { useState } from "react";
+import { ChangeEvent, FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PolicyType, StoragePolicy } from "../../../api/dashboard.ts";
-import { DenseFilledTextField } from "../../Common/StyledComponents.tsx";
-import SettingForm from "../../Pages/Setting/SettingForm.tsx";
-import PolicySelectionInput from "../Group/EditGroup/PolicySelectionInput.tsx";
-import { NoMarginHelperText } from "../Settings/Settings.tsx";
+import { StoragePolicy } from "../../../../api/dashboard.ts";
+import { PolicyType } from "../../../../api/explorer.ts";
+import { DenseFilledTextField } from "../../../Common/StyledComponents.tsx";
+import SettingForm from "../../../Pages/Setting/SettingForm.tsx";
+import PolicySelectionInput from "../../Group/EditGroup/PolicySelectionInput.tsx";
+import { NoMarginHelperText } from "../../Settings/Settings.tsx";
 
 export interface LoadBalanceWizardProps {
   onSubmit: (policy: StoragePolicy) => void;
@@ -18,7 +19,7 @@ const LoadBalanceWizard = ({ onSubmit }: LoadBalanceWizardProps) => {
   const [strategy, setStrategy] = useState("weighted");
   const [items, setItems] = useState<{ policy_id: number; weight: number }[]>([{ policy_id: 1, weight: 1 }]);
 
-  const handleCreate = (e: React.FormEvent) => {
+  const handleCreate = (e: FormEvent) => {
     e.preventDefault();
     const policy: StoragePolicy = {
       id: 0,
@@ -37,7 +38,12 @@ const LoadBalanceWizard = ({ onSubmit }: LoadBalanceWizardProps) => {
     <Box component="form" onSubmit={handleCreate}>
       <Stack spacing={2.5}>
         <SettingForm title={t("policy.name", "Policy Name")} noContainer lgWidth={12}>
-          <DenseFilledTextField required fullWidth value={name} onChange={(e) => setName(e.target.value)} />
+          <DenseFilledTextField
+            required
+            fullWidth
+            value={name}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
+          />
         </SettingForm>
         <SettingForm title={t("policy.loadBalanceStrategy", "Routing Strategy")} noContainer lgWidth={12}>
           <FormControl fullWidth>
@@ -61,7 +67,7 @@ const LoadBalanceWizard = ({ onSubmit }: LoadBalanceWizardProps) => {
                 <Box sx={{ flex: 1 }}>
                   <PolicySelectionInput
                     value={item.policy_id}
-                    onChange={(pid) => {
+                    onChange={(pid: number) => {
                       const copy = [...items];
                       copy[idx] = { ...copy[idx], policy_id: pid };
                       setItems(copy);
@@ -73,7 +79,7 @@ const LoadBalanceWizard = ({ onSubmit }: LoadBalanceWizardProps) => {
                   size="small"
                   label="Weight"
                   value={item.weight}
-                  onChange={(e) => {
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => {
                     const copy = [...items];
                     copy[idx] = { ...copy[idx], weight: Math.max(1, Number(e.target.value)) };
                     setItems(copy);

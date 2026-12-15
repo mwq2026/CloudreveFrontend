@@ -30,6 +30,7 @@ import RemoteWizard from "./Wizards/Remote/RemoteWizard";
 import S3Wizard from "./Wizards/S3/S3Wizard";
 import KS3Wizard from "./Wizards/KS3/KS3Wizard";
 import UpyunWizard from "./Wizards/Upyun/UpyunWizard";
+import LoadBalanceWizard from "./AddWizard/LoadBalanceWizard";
 
 export const PageQuery = "page";
 export const PageSizeQuery = "page_size";
@@ -471,7 +472,9 @@ const StoragePolicySetting = () => {
             policies.map((p) => <StoragePolicyCard key={`loading-${p.id}`} loading={true} />)}
           {loading &&
             policies.length === 0 &&
-            Array.from(Array(5)).map((_, index) => <StoragePolicyCard key={`loading-placeholder-${index}`} loading={true} />)}
+            Array.from(Array(5)).map((_, index) => (
+              <StoragePolicyCard key={`loading-placeholder-${index}`} loading={true} />
+            ))}
         </Grid>
         {count > 0 && (
           <Box sx={{ mt: 1 }}>

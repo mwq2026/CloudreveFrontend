@@ -1,12 +1,5 @@
 import "@open-file-viewer/core/style.css";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Close,
-  Download,
-  Refresh,
-  Visibility,
-} from "@mui/icons-material";
+import { ChevronLeft, ChevronRight, Close, Download, Refresh, Visibility } from "@mui/icons-material";
 import {
   Alert,
   AppBar,
@@ -26,6 +19,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { downloadPortalItem, fetchPortalItemFile, PortalItem } from "../../../api/portal.ts";
 import { sizeToString } from "../../../util";
+import { resolveAppPath } from "../../../util/basePath.ts";
 
 export interface OpenFileViewerModalProps {
   open: boolean;
@@ -40,7 +34,7 @@ type OFVCoreModule = Record<string, any>;
 let ofvModulePromise: Promise<OFVCoreModule> | null = null;
 function loadOpenFileViewerCore(): Promise<OFVCoreModule> {
   if (!ofvModulePromise) {
-    ofvModulePromise = import(/* @vite-ignore */ "/assets/ofv/core.mjs");
+    ofvModulePromise = import(/* @vite-ignore */ resolveAppPath("/assets/ofv/core.mjs"));
   }
   return ofvModulePromise;
 }
@@ -136,7 +130,7 @@ export default function OpenFileViewerModal({
           ofv.videoPlugin?.(),
           ofv.audioPlugin?.(),
           ofv.pdfPlugin?.({
-            workerSrc: "/assets/pdfjs/pdf.worker.mjs",
+            workerSrc: resolveAppPath("/assets/pdfjs/pdf.worker.mjs"),
           }),
           ofv.epubPlugin?.(),
           ofv.xpsPlugin?.(),
@@ -221,7 +215,13 @@ export default function OpenFileViewerModal({
                 {item?.display_name || item?.file_name || "文件预览"}
               </Typography>
               {item?.ext && (
-                <Chip label={item.ext.toUpperCase()} size="small" variant="outlined" color="primary" sx={{ height: 22 }} />
+                <Chip
+                  label={item.ext.toUpperCase()}
+                  size="small"
+                  variant="outlined"
+                  color="primary"
+                  sx={{ height: 22 }}
+                />
               )}
               {item && (
                 <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>
@@ -234,9 +234,11 @@ export default function OpenFileViewerModal({
                   <Typography variant="caption">{item.views}</Typography>
                 </Stack>
               )}
-              {item?.tags?.slice(0, 3).map((tag) => (
-                <Chip key={tag} label={`#${tag}`} size="small" sx={{ height: 20, fontSize: "0.7rem" }} />
-              ))}
+              {item?.tags
+                ?.slice(0, 3)
+                .map((tag) => (
+                  <Chip key={tag} label={`#${tag}`} size="small" sx={{ height: 20, fontSize: "0.7rem" }} />
+                ))}
             </Stack>
             {item?.description && (
               <Typography variant="caption" color="text.secondary" noWrap display="block">

@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import { sendCalibrateUserStorage } from "../../../../api/api";
 import { UserStatus } from "../../../../api/dashboard";
 import { useAppDispatch } from "../../../../redux/hooks";
+import { resolveAppPath } from "../../../../util/basePath";
 import { newMyUri } from "../../../../util/uri";
 import { DefaultCloseAction } from "../../../Common/Snackbar/snackbar";
 import { DenseFilledTextField, DenseSelect, SecondaryButton } from "../../../Common/StyledComponents";
@@ -158,7 +159,7 @@ const UserForm = ({ reload, setLoading }: { reload: () => void; setLoading: (loa
               disabled={!values.hash_id}
               onClick={() =>
                 window.open(
-                  `/home?path=${encodeURIComponent(newMyUri(values.hash_id).toString())}`,
+                  resolveAppPath(`/home?path=${encodeURIComponent(newMyUri(values.hash_id).toString())}`),
                   "_blank",
                   "noopener,noreferrer",
                 )
@@ -204,18 +205,18 @@ const UserForm = ({ reload, setLoading }: { reload: () => void; setLoading: (loa
                   inputProps={{ "aria-label": "用户角色" }}
                 >
                   <SquareMenuItem value="standard">
-                    <ListItemText slotProps={{ primary: { variant: "body2" } }}>
-                      普通网盘用户 (Standard)
-                    </ListItemText>
+                    <ListItemText slotProps={{ primary: { variant: "body2" } }}>普通网盘用户 (Standard)</ListItemText>
                   </SquareMenuItem>
                   <SquareMenuItem value="preview_viewer">
                     <ListItemText slotProps={{ primary: { variant: "body2" } }}>
-                      文件预览看板用户 (Preview Viewer)
+                      文件看板用户 (Preview Viewer)
                     </ListItemText>
                   </SquareMenuItem>
                 </DenseSelect>
-                <NoMarginHelperText>
-                  设为“文件预览看板用户”后，该用户登录后仅能查看和预览管理员分配的看板文件分组。
+                <NoMarginHelperText sx={{ mt: 0.75 }}>
+                  {values.id === 1
+                    ? "初始管理员账号固定为普通网盘用户，不可切换为文件看板用户。"
+                    : "设为“文件看板用户”后，该用户登录后仅能查看和预览管理员分配的看板文件分组。"}
                 </NoMarginHelperText>
               </FormControl>
             </SettingForm>

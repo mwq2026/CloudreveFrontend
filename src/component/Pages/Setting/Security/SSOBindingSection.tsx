@@ -46,8 +46,8 @@ export default function SSOBindingSection() {
     setBusy(provider);
     try {
       const res = await dispatch(prepareSSO(provider));
-      if (res?.auth_url) {
-        window.location.assign(res.auth_url);
+      if (res?.url) {
+        window.location.assign(res.url);
       }
     } catch (err: any) {
       enqueueSnackbar({ message: err?.message || "绑定跳转失败", variant: "error" });
@@ -108,17 +108,13 @@ export default function SSOBindingSection() {
                 primary={
                   <Stack direction="row" spacing={1} alignItems="center">
                     <Typography variant="body2" fontWeight={600}>
-                      {p.name || p.provider.toUpperCase()}
+                      {p.display_name || p.provider.toUpperCase()}
                     </Typography>
                     {linked && <Chip label="已绑定" size="small" color="success" variant="outlined" />}
                   </Stack>
                 }
                 secondary={
-                  linked ? (
-                    <Box component="span">{linked.display_name || linked.email || linked.open_id}</Box>
-                  ) : (
-                    "尚未绑定该第三方账号"
-                  )
+                  linked ? <Box component="span">{linked.display_name || linked.open_id}</Box> : "尚未绑定该第三方账号"
                 }
               />
             </ListItem>

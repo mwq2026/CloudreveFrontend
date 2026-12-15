@@ -1,5 +1,6 @@
-import { AppThunk } from "../redux/store.ts";
+import { AppDispatch } from "../redux/store.ts";
 import SessionManager from "../session";
+import { resolveAppPath } from "../util/basePath.ts";
 import { send } from "./request.ts";
 
 export interface PortalItem {
@@ -92,61 +93,83 @@ export interface AdminPortalFileListResponse {
   page_size: number;
 }
 
-export function getPortalGroups(): AppThunk<Promise<PortalGroup[]>> {
-  return async () => send<PortalGroup[]>("/portal/groups", { method: "GET" });
+export function getPortalGroups() {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<PortalGroup[]>("/portal/groups", { method: "GET" }));
+  };
 }
 
-export function adminListPortalGroups(): AppThunk<Promise<PortalGroup[]>> {
-  return async () => send<PortalGroup[]>("/admin/portal/groups", { method: "GET" });
+export function adminListPortalGroups() {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<PortalGroup[]>("/admin/portal/groups", { method: "GET" }));
+  };
 }
 
-export function adminCreatePortalGroup(req: UpsertPortalGroupRequest): AppThunk<Promise<PortalGroup>> {
-  return async () => send<PortalGroup>("/admin/portal/groups", { method: "POST", data: req });
+export function adminCreatePortalGroup(req: UpsertPortalGroupRequest) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<PortalGroup>("/admin/portal/groups", { method: "POST", data: req }));
+  };
 }
 
-export function adminUpdatePortalGroup(id: number, req: UpsertPortalGroupRequest): AppThunk<Promise<PortalGroup>> {
-  return async () => send<PortalGroup>(`/admin/portal/groups/${id}`, { method: "PATCH", data: req });
+export function adminUpdatePortalGroup(id: number, req: UpsertPortalGroupRequest) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<PortalGroup>(`/admin/portal/groups/${id}`, { method: "PATCH", data: req }));
+  };
 }
 
-export function adminDeletePortalGroup(id: number): AppThunk<Promise<void>> {
-  return async () => send<void>(`/admin/portal/groups/${id}`, { method: "DELETE" });
+export function adminDeletePortalGroup(id: number) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<void>(`/admin/portal/groups/${id}`, { method: "DELETE" }));
+  };
 }
 
-export function adminReorderPortalGroups(ids: number[]): AppThunk<Promise<void>> {
-  return async () => send<void>("/admin/portal/groups/reorder", { method: "POST", data: { ids } });
+export function adminReorderPortalGroups(ids: number[]) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<void>("/admin/portal/groups/reorder", { method: "POST", data: { ids } }));
+  };
 }
 
-export function adminAddPortalItems(groupId: number, req: AddPortalItemsRequest): AppThunk<Promise<PortalItem[]>> {
-  return async () => send<PortalItem[]>(`/admin/portal/groups/${groupId}/items`, { method: "POST", data: req });
+export function adminAddPortalItems(groupId: number, req: AddPortalItemsRequest) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<PortalItem[]>(`/admin/portal/groups/${groupId}/items`, { method: "POST", data: req }));
+  };
 }
 
-export function adminReorderPortalItems(groupId: number, ids: number[]): AppThunk<Promise<void>> {
-  return async () => send<void>(`/admin/portal/groups/${groupId}/items/reorder`, { method: "POST", data: { ids } });
+export function adminReorderPortalItems(groupId: number, ids: number[]) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(
+      send<void>(`/admin/portal/groups/${groupId}/items/reorder`, { method: "POST", data: { ids } }),
+    );
+  };
 }
 
-export function adminUpdatePortalItem(itemId: number, req: UpdatePortalItemRequest): AppThunk<Promise<PortalItem>> {
-  return async () => send<PortalItem>(`/admin/portal/items/${itemId}`, { method: "PATCH", data: req });
+export function adminUpdatePortalItem(itemId: number, req: UpdatePortalItemRequest) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<PortalItem>(`/admin/portal/items/${itemId}`, { method: "PATCH", data: req }));
+  };
 }
 
-export function adminBatchPortalItems(req: BatchPortalItemsRequest): AppThunk<Promise<void>> {
-  return async () => send<void>("/admin/portal/items/batch", { method: "POST", data: req });
+export function adminBatchPortalItems(req: BatchPortalItemsRequest) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<void>("/admin/portal/items/batch", { method: "POST", data: req }));
+  };
 }
 
-export function adminDeletePortalItem(itemId: number): AppThunk<Promise<void>> {
-  return async () => send<void>(`/admin/portal/items/${itemId}`, { method: "DELETE" });
+export function adminDeletePortalItem(itemId: number) {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(send<void>(`/admin/portal/items/${itemId}`, { method: "DELETE" }));
+  };
 }
 
-export function adminSearchPortalFiles(
-  keyword = "",
-  page = 1,
-  pageSize = 20,
-  category = "",
-): AppThunk<Promise<AdminPortalFileListResponse>> {
-  return async () =>
-    send<AdminPortalFileListResponse>("/admin/portal/files", {
-      method: "GET",
-      params: { keyword, category, page, page_size: pageSize },
-    });
+export function adminSearchPortalFiles(keyword = "", page = 1, pageSize = 20, category = "") {
+  return async (dispatch: AppDispatch) => {
+    return await dispatch(
+      send<AdminPortalFileListResponse>("/admin/portal/files", {
+        method: "GET",
+        params: { keyword, category, page, page_size: pageSize },
+      }),
+    );
+  };
 }
 
 function buildAuthHeaders(): HeadersInit {
@@ -159,7 +182,7 @@ function buildAuthHeaders(): HeadersInit {
  * and wraps it into a browser File object for Open File Viewer.
  */
 export async function fetchPortalItemFile(item: PortalItem, signal?: AbortSignal): Promise<File> {
-  const res = await fetch(item.preview_url, {
+  const res = await fetch(resolveAppPath(item.preview_url), {
     method: "GET",
     headers: buildAuthHeaders(),
     credentials: "include",
@@ -181,7 +204,7 @@ export async function downloadPortalItem(item: PortalItem): Promise<void> {
   if (!item.allow_download || !item.download_url) {
     return;
   }
-  const res = await fetch(item.download_url, {
+  const res = await fetch(resolveAppPath(item.download_url), {
     method: "GET",
     headers: buildAuthHeaders(),
     credentials: "include",

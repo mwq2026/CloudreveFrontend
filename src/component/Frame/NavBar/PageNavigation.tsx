@@ -193,7 +193,7 @@ AdminNavigationItems = [
     path: "/admin/file",
   },
   {
-    label: "文件预览看板",
+    label: "文件看板",
     icon: [BoxMultipleFilled, BoxMultiple],
     path: "/admin/portal",
   },
